@@ -227,7 +227,7 @@ export function createCherry(canvas) {
       const outer = steps(60, (u) => rim(side * u * PI, 1));
       stroke(outer, 4.2, { from: 1 - left });
       if (side > 0 && skin < 0.999) stroke(steps(60, (u) => rim(side * u * PI, 0.955)), 0.9, { from: 1 - left, alpha: 0.7 * clamp((1 - skin) * 4) });
-      stroke(steps(60, (u) => rim(side * u * PI, 0.95 + sin(u * PI) * (0.012 * sin(u * 17 + side) + 0.007 * sin(u * 37)))), 2, { to: 1 - left });
+      stroke(steps(90, (u) => rim(side * u * PI, 0.952 + sin(u * PI) * 0.007 * sin(u * 5 + side))), 2, { to: 1 - left });
     }
     if (left > 0.02) {
       stroke(steps(14, (u) => [0.06 * sin(u * 2.2), -TALL - 0.22 * u]), 4.6, { to: left, even: true });
