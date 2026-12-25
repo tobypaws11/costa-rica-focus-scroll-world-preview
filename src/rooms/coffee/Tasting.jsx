@@ -6,9 +6,27 @@ import { ArrowUpRight } from "../../SiteChrome";
 import { createCherry, processes } from "./cherry";
 import { lots, processNotes } from "./lots";
 
-const OPEN = 1200; // ms for the cherry to go from one process to another
+const OPEN = 1200; // ms for the skin to open or come off, when nothing else moves
+// With the vessel there are three moves, one after another: the skin comes off, the
+// cherry settles, the vessel is drawn round it. Leaving runs the same way backward.
+const PACE = { skin: 700, settle: 400, vessel: 900 };
+const HANDOVER = 80; // ms one move starts before the last has quite come to rest
 const names = Object.keys(processes);
 const ease = (v) => v * v * (3 - 2 * v);
+
+function plan(from, to) {
+  const order = to.vessel ? ["skin", "settle", "vessel"] : ["vessel", "settle", "skin"];
+  const moving = order.filter((key) => from[key] !== to[key]);
+  const alone = moving.length === 1 && moving[0] === "skin";
+  let at = 0;
+  return moving.map((key) => {
+    // A move cut short by another choice has less far to go, and takes less time.
+    const far = Math.abs(to[key] - from[key]) / (key === "skin" ? 0.5 : 1);
+    const move = { key, at, ms: alone ? OPEN : PACE[key] * Math.sqrt(far) };
+    at = Math.max(at, at + move.ms - HANDOVER);
+    return move;
+  });
+}
 
 // Moves only when a coffee is chosen, and once as it first comes into view, when
 // the whole fruit opens. Then it stops.
@@ -19,7 +37,7 @@ function Cherry({ process }) {
   useEffect(() => {
     const canvas = canvasRef.current;
     const cherry = createCherry(canvas);
-    let now = prefersReducedMotion() ? { ...processes[canvas.dataset.process] } : { skin: 1, vessel: 0 };
+    let now = prefersReducedMotion() ? { ...processes[canvas.dataset.process] } : { skin: 1, settle: 0, vessel: 0 };
     let frame = 0;
     let leave = null;
     let seen = prefersReducedMotion();
@@ -29,20 +47,22 @@ function Cherry({ process }) {
 
     turnRef.current = (kind = "visitor") => {
       const to = processes[canvas.dataset.process];
-      if (now.skin === to.skin && now.vessel === to.vessel) return;
+      const moves = plan(now, to);
+      if (!moves.length) return;
       if (!seen && kind === "visitor") seen = true;
       if (prefersReducedMotion()) { finish(); return; }
       stop();
       leave = takeStage(kind, finish);
       if (!leave) { finish(); return; }
       const from = { ...now };
+      const last = moves.at(-1);
       let start = 0;
       const step = (time) => {
         start ||= time;
-        const part = ease(Math.min(1, (time - start) / OPEN));
-        now = { skin: from.skin + (to.skin - from.skin) * part, vessel: from.vessel + (to.vessel - from.vessel) * part };
+        const past = time - start;
+        for (const { key, at, ms } of moves) now[key] = from[key] + (to[key] - from[key]) * ease(Math.min(1, Math.max(0, (past - at) / ms)));
         cherry.draw(now);
-        if (part < 1) frame = requestAnimationFrame(step);
+        if (past < last.at + last.ms) frame = requestAnimationFrame(step);
         else finish();
       };
       frame = requestAnimationFrame(step);

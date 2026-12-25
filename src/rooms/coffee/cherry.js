@@ -3,6 +3,7 @@ A coffee cherry in ink, half fruit and half section, in the same hand as the
 windbreak on the Farm page. Pure geometry plus one canvas painter.
 
   skin    1 whole, 0.5 drawn aside to show the seed, 0 taken off
+  settle  0 full size, 1 small enough to rest on the vessel's floor
   vessel  0 none, 1 sealed
 
 Colour is a thin wash under the ink, and it says what is left on the seed: dried
@@ -16,9 +17,9 @@ const fract = (v) => v - Math.floor(v);
 const hash = (n) => fract(sin(n * 127.1 + 311.7) * 43758.5453);
 
 export const processes = {
-  Natural: { skin: 0.5, vessel: 0 },
-  Honey: { skin: 0, vessel: 0 },
-  "Honey anaerobic": { skin: 0, vessel: 1 },
+  Natural: { skin: 0.5, settle: 0, vessel: 0 },
+  Honey: { skin: 0, settle: 0, vessel: 0 },
+  "Honey anaerobic": { skin: 0, settle: 1, vessel: 1 },
 };
 
 const TALL = 1.12;
@@ -62,15 +63,17 @@ const flesh = Array.from({ length: 420 }, (_, i) => {
 }).filter(([[x, y]]) => abs(x) > 0.13 || abs(y) > 0.86);
 
 // A clamp-lidded vessel: each entry is one stroke of the pen, in drawing order.
-const wall = (side) => steps(90, (u) => {
-  if (u < 0.12) return [side * (0.62 + 0.03 * (u / 0.12)), -1.18 + u];
-  const v = (u - 0.12) / 0.88;
-  const corner = clamp((v - 0.86) / 0.14);
-  return [side * (0.65 + 0.23 * sin(min(1, v / 0.16) * PI / 2) - 0.16 * (1 - sqrt(1 - corner * corner))), -1.06 + v * 2.3];
-});
+// The wall runs down the neck, out over the shoulder, and turns into the floor on
+// a true quarter circle, so the pen never makes a corner.
+const TURN = 0.3;
+const wall = (side) => [
+  ...steps(5, (u) => [side * (0.62 + 0.03 * u), -1.18 + 0.12 * u]),
+  ...steps(84, (u) => [side * (0.65 + 0.23 * sin(min(1, u / 0.18) * PI / 2)), -1.06 + u * (2.3 - TURN)]).slice(1),
+  ...steps(20, (u) => [side * (0.88 - TURN * (1 - cos(u * PI / 2))), 1.24 - TURN * (1 - sin(u * PI / 2))]).slice(1),
+];
 const vessel = [
   { weight: 2.8, line: wall(-1) },
-  { weight: 2.8, line: steps(20, (u) => [-0.72 + 1.44 * u, 1.24 + 0.022 * sin(u * PI)]) },
+  { weight: 2.8, line: steps(20, (u) => [(0.88 - TURN) * (2 * u - 1), 1.24 + 0.016 * sin(u * PI) ** 2]) },
   { weight: 2.8, line: wall(1).reverse() },
   { weight: 2, line: steps(16, (u) => [-0.68 + 1.36 * u, -1.19 + 0.012 * sin(u * 7)]) },
   { weight: 2.8, line: steps(40, (u) => { const a = PI + u * PI; return [0.72 * Math.sign(cos(a)) * abs(cos(a)) ** 0.35, -1.23 + 0.17 * sin(a)]; }) },
@@ -98,14 +101,14 @@ export function createCherry(canvas) {
     colors = { ink: read("--room-ink"), paper: read("--room-ground"), flesh: read("--flesh"), red: read("--wash-red"), amber: read("--wash-amber") };
   }
 
-  function draw({ skin, vessel: sealed }) {
+  function draw({ skin, settle, vessel: sealed }) {
     ctx.clearRect(0, 0, w, h);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     const unit = min(w / 2.5, h / 2.86);
-    const size = unit * (1 - 0.34 * sealed);
+    const size = unit * (1 - 0.34 * settle);
     const cx = w / 2;
-    const cy = h * 0.52 + unit * 0.52 * sealed; // it rests on the vessel's floor
+    const cy = h * 0.52 + unit * 0.52 * settle; // it rests on the vessel's floor
     const pen = max(0.55, unit / 190);
 
     // A stroke that swells in the middle and lifts at both ends.
