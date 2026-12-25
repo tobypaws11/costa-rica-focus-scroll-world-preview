@@ -1,0 +1,52 @@
+/* Trace thread */
+.trace { position: relative; margin: 0; padding: 0 0 0 clamp(40px, 5vw, 72px); list-style: none; }
+.trace::before, .trace::after { content: ""; position: absolute; top: 0; bottom: 0; left: 6px; width: 1px; }
+.trace::before { background: rgb(255 255 255 / 0.16); }
+.trace::after { background: var(--gold); transform: scaleY(var(--trace, 1)); transform-origin: top; }
+.trace-step {
+  --lit: clamp(0, calc((var(--trace, 1) * var(--n) - var(--i) - 0.15) * 2.2), 1);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(200px, 0.58fr) minmax(300px, 1.42fr);
+  gap: 5vw;
+  align-items: baseline;
+  padding: 34px 0;
+  border-bottom: 1px solid var(--rule);
+  opacity: calc(0.32 + 0.68 * var(--lit));
+}
+.trace-step:first-child { border-top: 1px solid var(--rule); }
+.trace-step::before {
+  content: "";
+  position: absolute;
+  top: 44px;
+  left: calc(clamp(40px, 5vw, 72px) * -1 + 2px);
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) calc(var(--lit) * 100%), var(--surface-deep));
+  transform: rotate(45deg) scale(calc(0.7 + 0.5 * var(--lit)));
+}
+.trace-step h3 { font-size: clamp(1.4rem, 2.2vw, 2.1rem); line-height: 1.06; translate: calc((1 - var(--lit)) * -10px) 0; }
+.trace-step p { max-width: 64ch; margin: 0; color: var(--ink-soft); line-height: 1.72; }
+
+/* Lot filter */
+.lot-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 28px; }
+.lot-filter button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 1px solid rgb(255 255 255 / 0.28); background: none; color: var(--ink); cursor: pointer; font-size: 0.84rem; transition: background-color 220ms ease-out, border-color 220ms ease-out, color 220ms ease-out; }
+.lot-filter button span { color: var(--ink-soft); font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+.lot-filter button:hover { border-color: rgb(255 255 255 / 0.6); }
+.lot-filter button[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--ink-dark); font-weight: 600; }
+.lot-filter button[aria-pressed="true"] span { color: rgb(17 20 14 / 0.7); }
+.lot-count { margin: 0 0 0 auto; color: var(--ink-soft); font-size: 0.78rem; letter-spacing: 0.03em; }
+
+html.vt-local::view-transition-old(root), html.vt-local::view-transition-new(root) { animation: none; }
+html.vt-local::view-transition-group(*) { animation-duration: 520ms; animation-timing-function: var(--ease-focus); }
+
+@media (max-width: 860px) {
+  .trace { padding-left: 34px; }
+  .trace-step { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
+  .trace-step::before { left: -32px; top: 36px; }
+  .lot-count { flex-basis: 100%; margin: 6px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace-step h3 { translate: none; }
+}

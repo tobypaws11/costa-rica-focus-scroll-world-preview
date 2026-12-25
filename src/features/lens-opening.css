@@ -1,0 +1,77 @@
+/* Academy opening: the lens pulls back from a lesson to the question behind it. */
+.lens-open {
+  --k: 0;
+  --copy: 0;
+  --word: 0;
+  --line: 0;
+  position: relative;
+  background: var(--volcanic);
+  color: var(--ink);
+}
+.lens-stage { position: relative; height: min(84dvh, 880px); overflow: hidden; isolation: isolate; }
+.lens-stage::after { content: ""; position: absolute; inset: 0; z-index: 5; background-image: var(--grain); background-size: 180px; opacity: 0.1; mix-blend-mode: overlay; pointer-events: none; }
+
+/* The card: the full hero photograph, clipped down to a framed print. */
+.lens-card { position: absolute; inset: 0; z-index: 2; clip-path: inset(calc(var(--k) * 20%) calc(var(--k) * 54%) calc(var(--k) * 18%) calc(var(--k) * 8%)); }
+.lens-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translate3d(calc(var(--k) * -21vw), 0, 0) scale(calc(1 - var(--k) * 0.1)); animation: lens-focus-in 1500ms var(--ease-focus) both; }
+@keyframes lens-focus-in { from { filter: blur(10px) brightness(0.7); } to { filter: none; } }
+.lens-grade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--scene-scrim-rgb) / 0.88) 0%, rgb(var(--scene-scrim-rgb) / 0.48) 46%, transparent 78%), linear-gradient(0deg, rgb(var(--scene-scrim-rgb) / 0.62), transparent 55%); opacity: calc(1 - var(--k)); }
+.lens-frame { position: absolute; top: calc(var(--k) * 20% + 12px); right: calc(var(--k) * 54% + 12px); bottom: calc(var(--k) * 18% + 12px); left: calc(var(--k) * 8% + 12px); border: 1px solid rgb(255 255 255 / calc(var(--k) * 0.55)); pointer-events: none; }
+
+.lens-hero-copy { position: absolute; left: 0; bottom: 0; z-index: 3; display: flex; flex-direction: column; justify-content: end; width: min(780px, 66vw); padding: 140px clamp(42px, 7.2vw, 122px) clamp(64px, 10vh, 108px); opacity: calc(1 - var(--copy)); transform: translate3d(0, calc(var(--copy) * -28px), 0); filter: blur(calc(var(--copy) * 8px)); pointer-events: none; }
+.lens-hero-copy h1 { margin: 0; max-width: 11ch; font-family: var(--font-display); font-size: clamp(3.6rem, 7vw, 6rem); font-weight: 430; line-height: 0.9; letter-spacing: -0.038em; text-wrap: balance; text-shadow: 0 2px 30px rgb(0 0 0 / 0.3); }
+.lens-hero-copy h1 .focus-word > span { animation: rack-focus 1050ms var(--ease-focus) both; animation-delay: calc(260ms + var(--w) * 70ms); }
+.lens-hero-copy > p { max-width: 58ch; margin: 26px 0 0; color: var(--ink-muted); font-size: clamp(1rem, 1.35vw, 1.18rem); line-height: 1.65; animation: rack-focus-soft 900ms var(--ease-focus) 640ms both; }
+.lens-hero-copy > span { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; color: var(--gold); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; animation: rack-focus-soft 900ms var(--ease-focus) 740ms both; }
+.lens-hero-copy > span::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+
+/* Behind the card: one giant word, surfacing from blur. Decorative. */
+.lens-word { position: absolute; left: 50%; top: 50%; z-index: 0; margin: 0; color: rgb(243 241 232 / calc(var(--word) * 0.09)); font-family: var(--font-display); font-size: 19vw; font-weight: 400; line-height: 0.8; letter-spacing: -0.055em; white-space: nowrap; transform: translate(-50%, -52%) scale(calc(1.08 - var(--word) * 0.08)); filter: blur(calc((1 - var(--word)) * 16px)); pointer-events: none; }
+
+/* Moments of coffee drifting past while the lens moves. */
+.lens-drift { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.lens-drift-item { position: absolute; margin: 0; overflow: hidden; aspect-ratio: 4 / 5; background: var(--surface-deep); box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6); opacity: calc(clamp(0, (var(--p, 0) - 0.18) * 6, 1) * clamp(0, (0.8 - var(--p, 0)) * 6, 1)); }
+.lens-drift-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lens-drift-item.is-1 { right: 9%; top: 10%; width: 13vw; transform: translate3d(0, calc((0.42 - var(--p, 0)) * 70vh), 0); }
+.lens-drift-item.is-2 { right: 31%; bottom: 4%; width: 10vw; transform: translate3d(0, calc((0.5 - var(--p, 0)) * 120vh), 0); }
+.lens-drift-item.is-3 { left: 3%; top: 58%; width: 9vw; transform: translate3d(0, calc((0.46 - var(--p, 0)) * 95vh), 0); }
+
+/* The question, racked into focus word by word as the scroll settles. */
+.lens-question { position: absolute; left: 52%; right: 7%; top: 50%; z-index: 4; margin: 0; font-family: var(--font-display); font-size: clamp(2.8rem, 4.8vw, 5.2rem); font-weight: 430; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; transform: translateY(-50%); pointer-events: none; }
+.lens-question .focus-word > span { --in: clamp(0, calc(var(--line) * 9 - var(--w)), 1); opacity: var(--in); filter: blur(calc((1 - var(--in)) * 10px)); translate: 0 calc((1 - var(--in)) * 0.32em); }
+
+/* The philosophy text that the question opens onto. */
+.lens-copy { display: grid; grid-template-columns: minmax(280px, 0.85fr) minmax(320px, 1.15fr); gap: clamp(54px, 10vw, 170px); padding: clamp(90px, 11vw, 160px) var(--gutter); background: var(--surface-paper); color: var(--surface-paper-ink); }
+
+/* Pinned: the stage holds while the lens pulls back. */
+.lens-open[data-enhanced="true"] { height: 300vh; }
+.lens-open[data-enhanced="true"] .lens-stage { position: sticky; top: 0; height: 100vh; }
+.lens-open:not([data-enhanced="true"]) :is(.lens-word, .lens-drift, .lens-question, .lens-frame) { display: none; }
+.lens-open[data-enhanced="true"] + .lens-copy { grid-template-columns: minmax(0, 1fr); padding-top: clamp(28px, 4vw, 60px); background: var(--volcanic); color: var(--ink); }
+.lens-open[data-enhanced="true"] + .lens-copy h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lens-open[data-enhanced="true"] + .lens-copy .reading-copy { margin-left: calc(52vw - var(--gutter)); max-width: 54ch; }
+.lens-open[data-enhanced="true"] + .lens-copy .reading-copy p { color: var(--ink-soft); }
+.lens-open[data-enhanced="true"] + .lens-copy .reading-copy > p:first-child::first-letter { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .lens-stage { height: 100dvh; }
+  .lens-card { clip-path: inset(calc(var(--k) * 15%) calc(var(--k) * 8%) calc(var(--k) * 45%) calc(var(--k) * 8%)); }
+  .lens-card img { transform: translate3d(0, calc(var(--k) * -14vh), 0) scale(calc(1 - var(--k) * 0.06)); }
+  .lens-grade { background: linear-gradient(0deg, rgb(var(--scene-scrim-rgb) / 0.92) 0%, rgb(var(--scene-scrim-rgb) / 0.5) 48%, transparent 82%), linear-gradient(180deg, rgb(var(--scene-scrim-rgb) / 0.4), transparent 24%); opacity: calc(1 - var(--k)); }
+  .lens-frame { top: calc(var(--k) * 15% + 8px); right: calc(var(--k) * 8% + 8px); bottom: calc(var(--k) * 45% + 8px); left: calc(var(--k) * 8% + 8px); }
+  .lens-hero-copy { width: auto; right: 0; padding: 120px 28px calc(56px + env(safe-area-inset-bottom)); }
+  .lens-hero-copy h1 { max-width: 10ch; font-size: clamp(2.9rem, 14vw, 4.25rem); }
+  .lens-hero-copy > p { margin-top: 20px; font-size: 1rem; line-height: 1.55; }
+  .lens-word { top: 78%; font-size: 26vw; }
+  .lens-question { left: 8%; right: 8%; top: 61%; transform: none; font-size: clamp(2.1rem, 9.5vw, 2.9rem); }
+  .lens-drift-item.is-1 { right: 4%; top: 6%; width: 24vw; }
+  .lens-drift-item.is-2 { right: auto; left: 6%; bottom: 8%; width: 20vw; }
+  .lens-drift-item.is-3 { display: none; }
+  .lens-copy { grid-template-columns: 1fr; gap: 36px; padding-block: 72px; }
+  .lens-open[data-enhanced="true"] + .lens-copy { padding-top: 12px; }
+  .lens-open[data-enhanced="true"] + .lens-copy .reading-copy { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-card img, .lens-hero-copy h1 .focus-word > span, .lens-hero-copy > p, .lens-hero-copy > span { animation: none !important; }
+}

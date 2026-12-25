@@ -1,0 +1,133 @@
+/*
+The Stay room: one night on the dark, by the hour, and the morning after it on linen.
+*/
+.stay-room {
+  /* Fluid from 390px to 1440px. */
+  --type-title: clamp(3.25rem, 2.785rem + 1.905vw, 6rem);
+  --type-hour: clamp(6rem, 4.514rem + 6.095vw, 13rem);
+  --type-section: clamp(2.25rem, 1.943rem + 2.286vw, 4.5rem);
+  --type-statement: clamp(1.625rem, 1.44rem + 0.762vw, 2.375rem);
+  --type-read: clamp(1.1875rem, 1.141rem + 0.19vw, 1.375rem);
+  --breath: clamp(96px, 11.5vw, 184px);
+}
+
+.stay-room :is(section, .light-clock) p:not(:where(.letter-sheet p)) { font-family: var(--font-display); font-size: var(--type-read); line-height: 1.45; }
+.stay-room :is(.light-words, .wake, .outside, .ask) h2 + p { margin-top: 20px; }
+.stay-room :is(section, .light-clock) .hour { margin-bottom: 0.16em; font-size: var(--type-hour); line-height: 0.76; letter-spacing: -0.055em; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.stay-room .hour time { margin-left: -0.04em; }
+
+/* A photograph: opens larger, and keeps its own shape. */
+.shot { min-width: 0; }
+.shot button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.shot button:focus-visible { outline: 3px solid var(--room-accent); outline-offset: 3px; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); object-fit: cover; }
+.shot figcaption { margin-top: 10px; color: var(--room-soft); font-size: var(--type-fact); line-height: 1.4; }
+
+/* 1. Cover */
+.cover { display: grid; grid-template-columns: minmax(0, 1fr) 62vw; column-gap: calc(var(--column) + 1vw); height: 100svh; min-height: 640px; max-height: 1180px; padding: var(--bar) 0 0 var(--edge); }
+.cover-words { align-self: end; padding-bottom: 40px; }
+.stay-room .cover h1 { font-size: min(var(--type-title), 5.3vw); line-height: 0.94; }
+.cover-words p { max-width: 23em; margin-top: 26px; }
+.stay-room .cover .cover-note { max-width: 27em; color: var(--room-soft); font-family: var(--font-body); font-size: var(--type-fact); line-height: 1.5; }
+.cover .shot { display: flex; flex-direction: column; min-height: 0; padding-bottom: 28px; }
+.cover .shot button { flex: 1; min-height: 0; }
+.cover .shot img { height: 100%; aspect-ratio: auto; object-position: 78% 50%; }
+
+/* 2. The light of one evening. Laid out plainly first: this is also what reduced
+   motion, a short window and a page without script show. */
+.light-part { display: grid; grid-template-columns: minmax(0, 1fr) 62vw; column-gap: calc(var(--column) + 2vw); align-items: end; padding: var(--breath) 0 0 var(--edge); }
+.light-words { padding-bottom: 30px; }
+.light-words p:not(.hour) { max-width: 21em; }
+.light-part .is-sunset, .light-part.is-morning .shot { grid-column: 1 / -1; }
+.light-part .is-sunset { margin: var(--breath) 0 0 calc(-1 * var(--edge)); }
+.light-part.is-morning { padding-left: 0; }
+.light-part :is(.is-sunset, .shot:only-of-type) figcaption { padding-inline: var(--edge); }
+.light-part:not(.is-morning) .shot:only-of-type figcaption { padding-inline: 0; }
+.light-clock { display: none; }
+
+/* 3. Morning */
+.wake { margin-block: var(--clear); display: grid; grid-template-columns: minmax(0, 1fr) 36vw; column-gap: calc(var(--column) + 5vw); align-items: end; padding: clamp(72px, 8vw, 128px) var(--edge) var(--breath); }
+.wake h2 { max-width: 11em; }
+.wake > div > p:not(.hour) { max-width: 32em; }
+.wake p + p { margin-top: 1em; }
+.details { grid-column: 1 / -1; margin-top: var(--breath); }
+.details h3 { font-family: var(--font-display); font-size: var(--type-statement); font-weight: 400; line-height: 1.1; letter-spacing: -0.018em; }
+.stay-room .details p { max-width: 38em; margin-top: 12px; }
+/* Widths follow each picture's own shape, so the strip shares one height and nothing is cropped. */
+.details-strip { display: flex; gap: 8px; margin-top: 28px; }
+.details-strip .shot { flex: var(--ratio) 1 0; }
+.outside { display: grid; grid-template-columns: 50vw minmax(0, 1fr); column-gap: calc(var(--column) + 3vw); align-items: end; padding: 0 var(--edge) 0 0; }
+.outside .shot figcaption { padding-left: var(--edge); }
+.outside p { max-width: 30em; }
+.outside ul { margin: 36px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--room-rule); }
+.outside li { padding: 18px 0; border-top: 1px solid var(--room-rule); font-family: var(--font-display); font-size: var(--type-statement); line-height: 1.18; letter-spacing: -0.018em; text-wrap: pretty; }
+
+/* 4. The letter, already set to a stay */
+.ask { display: grid; grid-template-columns: minmax(0, 27fr) minmax(0, 62fr); column-gap: clamp(24px, 4vw, 72px); padding: var(--breath) var(--edge); scroll-margin-top: calc(var(--bar) - 40px); }
+.ask > div:first-child p { max-width: 22em; }
+.ask .letter-sheet { min-height: 480px; }
+
+/* Phone: composed for 390 x 844. */
+@media (max-width: 860px) {
+  .cover { display: block; height: auto; min-height: 0; max-height: none; padding: calc(var(--bar) + 20px) 0 0; }
+  .cover-words { display: contents; }
+  .cover { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .stay-room .cover h1 { order: 1; padding: 0 20px 20px; font-size: var(--type-title); }
+  .cover .shot { order: 2; padding: 0; }
+  .cover .shot button { flex: none; height: clamp(300px, calc(100svh - var(--bar) - 76px - 3 * 0.94 * var(--type-title)), 130vw); }
+  .cover-words p { order: 3; margin: 26px 20px 0; }
+  .shot figcaption { padding-inline: 20px; }
+  .outside .shot figcaption { padding-left: 20px; }
+
+  .light-part { display: block; padding: var(--breath) 0 0; }
+  .light-words { padding: 0 20px 28px; }
+  .light-part .is-sunset { margin: 72px 0 0; }
+  .light-part:not(.is-morning) .shot:only-of-type figcaption { padding-inline: 20px; }
+
+  .wake, .outside, .ask { display: block; }
+  .wake { padding: 64px 0 var(--breath); }
+  .wake > div { padding: 0 20px 40px; }
+  .wake > .details { margin-top: 72px; padding: 0; }
+  .details > :is(h3, p) { margin-inline: 20px; }
+  .details-strip { overflow-x: auto; padding: 4px 20px 12px; scrollbar-width: none; }
+  .details-strip .shot { flex: none; width: calc(132px * var(--ratio)); }
+  .outside { padding: 0; }
+  .outside > div { padding: 36px 20px 0; }
+  .ask { padding: var(--breath) 0; }
+  .ask > div:first-child { padding: 0 20px 28px; }
+  .ask .letter-sheet { min-height: 0; margin: 0 10px; }
+}
+
+/* The passing light itself: one screen, and the scroll is the clock. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (scripting: enabled) {
+  .light { height: calc(100dvh + 350vh); margin-top: var(--breath); }
+  .light-stage { position: sticky; top: 0; isolation: isolate; height: 100dvh; overflow: clip; }
+  .light-part { position: absolute; inset: 0; grid-template-rows: minmax(0, 1fr); padding-top: 0; pointer-events: none; }
+  .light-part > * { grid-area: 1 / 1; }
+  .light-part > .shot { grid-area: 1 / 2; }
+  .light-words { padding-bottom: 56px; }
+  .light-part .shot { display: flex; flex-direction: column; height: 100%; margin: 0; pointer-events: auto; }
+  .light-part .shot[data-unlit] { pointer-events: none; }
+  .light-part .shot button { flex: 1; min-height: 0; overflow: hidden; }
+  .light-part .shot img { height: 100%; aspect-ratio: auto; }
+  .light-part .shot:nth-of-type(n) figcaption { height: 44px; margin: 0; padding: 10px 0 0; overflow: hidden; }
+  /* The hill is this black, so the night has no edge as it rises. */
+  .light-part .is-sunset button { background: #020203; }
+  .light-part .is-sunset img { object-position: 50% 78%; }
+  .light-part.is-morning > .shot { grid-area: 1 / 1 / auto / -1; }
+  .light-part.is-morning .shot:nth-of-type(n) figcaption { padding-left: var(--edge); }
+  .light-part.is-morning img { object-position: 60% 62%; }
+  .light ~ .wake { margin-top: 20px; }
+  .light ~ .wake .hour { display: none; }
+  .light-clock { display: block; padding: 0 0 56px var(--edge); }
+  .light:not([data-near]) .light-part ~ .light-part .shot { display: none; }
+  .light [data-light]:not([data-light$="words"], [data-light="room"], [data-light="view-hour"]) { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (scripting: enabled) and (max-width: 860px) {
+  .light-part { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .light-part > .shot { grid-area: 1 / 1; }
+  .light-part > :is(.light-words, .light-clock) { grid-area: 2 / 1; min-height: 19.5rem; padding: 18px 20px 24px; }
+  .light-part.is-morning > .shot { grid-area: 1 / 1 / -1 / -1; }
+  .light-part.is-morning img { object-position: 92% 50%; }
+  .light-part .shot:nth-of-type(n) figcaption { padding-left: 20px; }
+}

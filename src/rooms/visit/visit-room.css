@@ -1,0 +1,101 @@
+/*
+The Visit room: a sheet of linen writing paper on the forest floor.
+Everything is scoped to .visit-room; the shell comes from ../room.css.
+*/
+.visit-room {
+  /* Fluid from 390px to 1440px. */
+  --type-title: clamp(2.6875rem, 2.154rem + 2.19vw, 5rem);
+  --type-section: clamp(2.25rem, 1.943rem + 2.286vw, 4.5rem);
+  --type-statement: clamp(1.75rem, 1.379rem + 1.524vw, 3rem);
+  --type-time: clamp(6.5rem, 4.714rem + 11.43vw, 17rem);
+  --type-read: clamp(1.1875rem, 1.141rem + 0.19vw, 1.375rem);
+  --breath: clamp(96px, 11.5vw, 184px);
+}
+.visit-room :is(a, button, input, [role="button"]):focus-visible { outline: 3px solid var(--room-ink); outline-offset: 3px; }
+.visit-room svg { flex: none; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.75; }
+
+/* 1. The letter. Complete in the first paint; nothing enters. */
+.letter { display: grid; grid-template: auto 1fr auto / minmax(0, 27fr) minmax(0, 62fr); column-gap: clamp(24px, 4vw, 72px); min-height: 100svh; padding: calc(var(--bar) + 24px) var(--edge) 28px; scroll-margin-top: var(--bar); }
+.visit-room .letter h1 { grid-column: 1; max-width: 5.2em; padding-top: 10px; line-height: 0.93; }
+.letter .letter-sheet { grid-area: 1 / 2 / span 2; min-height: min(68svh, 640px); }
+
+
+
+.letter-margin { grid-area: 2 / 1; align-self: end; max-width: 23em; }
+.visit-room .letter-margin h2 { padding-bottom: 12px; font-size: var(--type-read); line-height: 1.25; letter-spacing: -0.01em; }
+.letter-margin dl { margin: 0; }
+.letter-margin dl div { display: grid; grid-template-columns: 5em minmax(0, 1fr); padding: 8px 0; border-top: 1px solid var(--room-rule); font-size: var(--type-fact); line-height: 1.45; }
+.letter-margin dt { color: var(--room-soft); }
+.letter-margin dd { margin: 0; font-variant-numeric: tabular-nums; }
+.letter-day { grid-column: 1 / -1; grid-row: 3; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--column); margin: 28px 0 0; padding: 14px 0 0; border-top: 1px solid var(--room-accent); list-style: none; font-family: var(--font-display); font-size: var(--type-read); line-height: 1.25; }
+.letter-day span { display: block; margin-bottom: 3px; color: var(--room-soft); font-family: var(--font-body); font-size: var(--type-fact); font-variant-numeric: tabular-nums; }
+
+
+
+
+
+
+
+/* 2. The sunset on the chosen day */
+.sunset { padding-top: var(--breath); }
+.sunset figure, .sunset img { display: block; width: 100%; }
+.sunset img { height: min(100svh, 58vw); object-fit: cover; object-position: 50% 50%; }
+.sunset > div { display: grid; grid-template: 1fr auto / minmax(0, 1fr) auto; align-items: end; column-gap: calc(var(--column) + 4vw); padding: clamp(28px, 3vw, 48px) var(--edge) 0; }
+.sunset-time { grid-area: 1 / 2 / span 2; }
+.visit-room .sunset h2 { align-self: end; max-width: 14em; }
+.visit-room .sunset h2 { font-size: var(--type-statement); line-height: 1.06; }
+.sunset-time { min-height: 0.86em; margin: 0.12em 0 0.14em -0.06em; font-family: var(--font-display); font-size: calc(var(--type-time) * 0.78); line-height: 0.86; letter-spacing: -0.055em; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.sunset-note { max-width: 24em; margin-top: 14px; color: var(--room-soft); font-size: var(--type-fact); }
+
+/* 3. Three ways in */
+.ways { padding: var(--breath) var(--edge) 0; }
+.ways > h2 { max-width: 19em; }
+.ways > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); column-gap: var(--column); margin-top: clamp(40px, 5vw, 80px); }
+.ways article { display: flex; flex-direction: column; }
+.ways img { display: block; width: 100%; height: clamp(240px, 27vw, 480px); object-fit: cover; }
+.ways h3 { margin-top: 22px; }
+.ways article > p { max-width: 26em; margin: 12px 0 14px; font-family: var(--font-display); font-size: var(--type-read); line-height: 1.45; }
+.ways article > div { display: flex; flex-wrap: wrap; column-gap: 26px; margin-top: auto; }
+.ways article :is(button, a) { display: inline-flex; align-items: center; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: 600 1rem/1.2 var(--font-body); cursor: pointer; text-decoration: underline 1px; text-underline-offset: 0.25em; }
+.ways article button { text-decoration-thickness: 2px; }
+
+/* 4. Getting there */
+.there { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--column) + 4vw); padding: var(--breath) var(--edge); margin-top: var(--breath); }
+.there > div > p { margin-top: 24px; }
+.there > div > p:first-of-type { font-family: var(--font-display); font-size: var(--type-read); line-height: 1.45; }
+.there ul { margin: 20px 0 0; padding: 0; list-style: none; }
+.there li a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 600; }
+.there-times { margin: 32px 0 0; }
+.there-times > div { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid var(--room-rule); font-family: var(--font-display); font-size: var(--type-read); line-height: 1.35; }
+.there-times dt span { display: block; font-family: var(--font-body); font-size: var(--type-fact); font-weight: 600; }
+.there-times dd { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+
+/* Phone: composed for 390 x 844. */
+@media (max-width: 860px) {
+  .letter { display: block; min-height: 0; padding: calc(var(--bar) + 14px) 0 0; }
+  .visit-room .letter h1 { max-width: none; padding: 0 20px 18px; }
+  .letter .letter-sheet { min-height: 0; margin: 0 10px; }
+  .letter-margin { max-width: none; margin: 24px 20px 0; }
+  .letter-day { display: block; margin: 24px 20px 0; padding: 0; }
+  .letter-day li { display: grid; grid-template-columns: 9.5em 1fr; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--room-rule); }
+  .letter-day span { margin: 0; padding-right: 12px; }
+
+
+  .sunset img { height: auto; aspect-ratio: 1; }
+  .sunset > div { display: block; padding: 24px 20px 0; }
+  .sunset-time { font-size: 34vw; }
+  .ways { padding-inline: 0; }
+  .ways > h2 { padding-inline: 20px; font-size: var(--type-statement); line-height: 1.08; }
+  .ways > div { display: block; }
+  .ways article + article { margin-top: 56px; }
+  .ways img { height: 66.7vw; }
+  .ways article > :not(img) { margin-inline: 20px; }
+  .there { display: block; }
+  .there > div + div { margin-top: 72px; }
+  .there-times > div { display: block; }
+  .there-times dd { margin-top: 4px; text-align: left; }
+}
+
+@media (min-width: 861px) and (max-height: 760px) { .letter-text { line-height: 1.28; } }
+
+@media (prefers-reduced-motion: reduce) { .visit-room * { transition: none !important; } }

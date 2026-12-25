@@ -1,0 +1,165 @@
+/*
+The Academy room: lessons on the dark, then the score sheet, ruled on linen, with
+a gold mark on the line being read.
+*/
+.academy-room {
+  /* Fluid from 390px to 1440px. */
+  --type-title: clamp(3.25rem, 2.41rem + 3.43vw, 7.5rem);
+  --type-section: clamp(2.25rem, 1.943rem + 2.286vw, 4.5rem);
+  --type-motto: clamp(3rem, 2.024rem + 4.006vw, 8rem);
+  --type-row: clamp(1.625rem, 1.38rem + 1.005vw, 2.75rem);
+  --type-read: clamp(1.1875rem, 1.141rem + 0.19vw, 1.375rem);
+  --breath: clamp(96px, 11.5vw, 184px);
+}
+
+.academy-room section p:not(:where(.letter-sheet p)) { font-family: var(--font-display); font-size: var(--type-read); line-height: 1.45; }
+.academy-room :is(.class, .lesson, .form) :is(a, button):focus-visible { outline: 3px solid var(--room-accent); outline-offset: 3px; }
+
+/* 1. The class. Title and photograph, then three facts on one ruled line. */
+.class { display: grid; grid-template: auto 1fr auto / minmax(0, 1fr) 56vw; column-gap: calc(var(--column) * 1.5); height: 100svh; min-height: 640px; max-height: 1300px; padding: var(--bar) 0 0 var(--edge); }
+.class h1 { padding-top: 36px; font-size: min(var(--type-title), 5.75vw); }
+.class > p { align-self: end; max-width: 23em; }
+.class > img { grid-area: 1 / 2 / span 2; display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 30%; }
+.class nav { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--column); margin: 32px var(--edge) 0 0; border-top: 1px solid var(--room-accent); }
+.class nav a { display: block; padding: 14px 0 26px; color: inherit; text-decoration: none; }
+.class nav strong { display: block; font-family: var(--font-display); font-size: 1.625rem; font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; }
+.class nav span { display: block; margin-top: 4px; color: var(--room-soft); font-size: var(--type-fact); }
+@media (hover: hover) { .class nav a:hover strong { text-decoration: underline 2px var(--room-accent); text-underline-offset: 0.2em; } }
+
+/* 2. The motto */
+.motto { padding: var(--breath) 0 clamp(56px, 7vw, 112px); }
+.motto h2 { max-width: calc(10.4em + 2 * var(--edge)); padding-inline: var(--edge); font-size: var(--type-motto); line-height: 0.94; letter-spacing: -0.04em; }
+.motto > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--column) + 4vw); padding: clamp(36px, 4vw, 64px) var(--edge) 0; }
+.motto p { max-width: 34em; }
+.motto .lesson img { height: min(100svh, 62vw); aspect-ratio: auto; object-position: 50% 35%; }
+.motto .lesson figcaption { padding-inline: var(--edge); }
+.motto .lesson { margin-top: clamp(48px, 5vw, 80px); }
+
+/* 3. The lesson */
+.lesson { min-width: 0; }
+.lesson button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.lesson img { display: block; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; }
+.lesson figcaption { margin-top: 10px; color: var(--room-soft); font-size: var(--type-fact); line-height: 1.4; }
+.form-head { display: grid; grid-template-columns: minmax(0, 62fr) minmax(0, 32fr); align-items: end; gap: 20px clamp(24px, 4vw, 72px); padding-bottom: clamp(36px, 4vw, 64px); }
+
+/* 4. The form: courses, workshops and online sessions share one ruled line */
+.form { padding: var(--breath) var(--edge) 0; }
+.form:has(+ .enquire) { padding-bottom: var(--breath); }
+.form { scroll-margin-top: calc(var(--bar) - 60px); }
+.form :is(ol, ul) { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--room-rule); }
+.form li { border-top: 1px solid var(--room-rule); }
+.form-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 24px; min-height: 92px; padding: 16px 0; color: inherit; text-decoration: none; }
+.form-row > svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.row-name { font-family: var(--font-display); font-size: var(--type-row); line-height: 1.06; letter-spacing: -0.026em; text-wrap: balance; }
+.row-name small { display: inline-block; width: 100%; margin-top: 6px; color: var(--room-soft); font-family: var(--font-body); font-size: var(--type-fact); line-height: 1.4; letter-spacing: 0; }
+@media (hover: hover) {
+  .form-row:hover .row-name { text-decoration: underline 2px var(--room-accent); text-underline-offset: 0.16em; }
+  .form-row:hover > svg { color: var(--room-accent); }
+}
+.courses-list .form-row { grid-template-columns: minmax(0, 1fr) auto 27vw; column-gap: 4vw; padding: 20px 0; }
+.courses-list .row-name { font-size: var(--type-section); line-height: 1; letter-spacing: -0.032em; }
+.row-photo { grid-area: 1 / 3; display: block; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; }
+
+/* The workshops: the list on one side, five prints on the table on the other. */
+.workshops { display: grid; grid-template-columns: minmax(0, 1fr) 42vw; column-gap: 4vw; align-items: start; }
+.workshops li { position: relative; }
+.workshops-head { padding-bottom: clamp(20px, 3.4svh, 40px); }
+.workshops-head p { max-width: 27em; margin-top: 16px; }
+.workshops .form-row { min-height: clamp(56px, 8.6svh, 92px); padding: 8px 0; }
+.workshops .row-name { font-size: clamp(1.375rem, 1.1rem + 0.9vw, 2.25rem); }
+/* The mark: this one was laid last. */
+.workshops li::before { content: ""; position: absolute; inset: -2px 0 auto; height: 3px; background: var(--room-accent); opacity: 0; }
+.workshops li[data-active]::before { opacity: 1; }
+
+.prints-table { --w: 31vw; --h: calc(var(--w) / 1.5 + 54px); position: relative; height: calc(var(--h) * 2.1); }
+.print { position: absolute; left: calc((100% - var(--w)) * var(--x)); top: calc((100% - var(--h)) * var(--y)); display: grid; grid-template-rows: auto 1fr; width: var(--w); height: var(--h); padding: 10px 10px 0; border: 0; border-radius: 1px; background: #fdfaf2; color: #1d1511; font: 400 1.0625rem/1.15 var(--font-display); letter-spacing: -0.01em; text-align: left; cursor: zoom-in; transform: rotate(var(--turn)); -webkit-tap-highlight-color: transparent; }
+.print img { display: block; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; }
+.print span { align-self: center; padding: 0 2px; }
+/* Two shadows: a close one that is always there, and a loose one while it is held above. */
+.print::after { position: absolute; z-index: -1; inset: 0; border-radius: inherit; content: ""; pointer-events: none; }
+.print { box-shadow: 0 0 0 0.5px rgb(29 21 17 / 0.16), 0 1px 2px rgb(29 21 17 / 0.22), 0 3px 9px rgb(29 21 17 / 0.12); }
+.print::after { box-shadow: 0 34px 54px rgb(29 21 17 / 0.34); opacity: var(--lift, 0); }
+
+/* While its photograph is in the viewer, the paper waits without a frame. */
+html .print:has(> img[data-lifted]):is(button, :focus-visible) { outline: none; }
+
+/* Must match the media query in Prints.jsx. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (scripting: enabled) {
+  .prints-run { height: calc(100svh * (1 + var(--screens))); }
+  .prints-table { position: sticky; top: 0; height: 100svh; }
+  .print { top: calc(var(--bar) + 28px + (100% - var(--bar) - 60px - var(--h)) * var(--y)); }
+  .print[data-unlit] { pointer-events: none; will-change: transform; }
+}
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) and (min-height: 600px) and (scripting: enabled) {
+  .workshops-words { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding: calc(var(--bar) + 12px) 0 12px; }
+  #workshops { padding-top: 0; }
+}
+/* On a phone, Safari colours the strip behind its toolbar from anything pinned at the foot of
+   the screen, and keeps it. This clear lip is what it finds instead, so it goes on using the
+   body's colour (foot.js) and never a sheet's or a print's. */
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) and (min-height: 600px) and (scripting: enabled) {
+  .prints-run { display: flex; flex-direction: column; }
+  .prints-table { flex: none; }
+  .prints-run::after { position: sticky; z-index: 2; bottom: 0; flex: none; height: 12px; margin: auto calc(var(--gutter) * -1) 0; content: ""; }
+}
+/* A short laptop window still holds the whole list beside the table. */
+@media (min-width: 861px) and (max-height: 760px) {
+  .workshops-head { padding-bottom: 14px; }
+  .workshops-head h2 { font-size: 2.25rem; }
+  .academy-room .workshops-head p { margin-top: 8px; font-size: 1.0625rem; line-height: 1.35; }
+  .workshops .form-row { min-height: 48px; padding: 4px 0; }
+  .workshops .row-name { font-size: 1.3125rem; }
+  .workshops .row-name small { margin-top: 1px; }
+}
+/* A print still in the hand may lean past the edge of the table, never of the page. */
+#workshops { overflow-x: clip; }
+
+/* 5. The letter */
+.enquire { display: grid; grid-template-columns: minmax(0, 27fr) minmax(0, 62fr); column-gap: clamp(24px, 4vw, 72px); padding: var(--breath) var(--edge); }
+.enquire > div:first-child p { max-width: 22em; margin-top: 20px; }
+.enquire .letter-sheet { min-height: 480px; }
+
+/* Phone: composed for 390 x 844. The photograph comes first, with the whole head in it. */
+@media (max-width: 860px) {
+  .class { display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; padding: var(--bar) 0 0; }
+  .class > img { order: -1; height: clamp(250px, 38svh, 480px); object-position: 47% 0; }
+  .class h1 { padding: 24px 20px 0; font-size: var(--type-title); }
+  .class > p { align-self: auto; max-width: none; margin: 20px 20px 0; }
+  .class nav { display: block; margin: 28px 20px 0; border-top-width: 1px; }
+  .class nav a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--room-rule); }
+  .class nav strong { font-size: 1.375rem; }
+  .class nav span { margin: 0; }
+
+  .motto h2, .motto > div { padding: 0 20px; }
+  .motto > div { display: block; margin-top: 32px; }
+  .motto p + p { margin-top: 1em; }
+  .motto .lesson img { height: auto; aspect-ratio: 1.2; }
+  .motto .lesson { margin-top: 44px; }
+  .lesson figcaption { padding-inline: 20px; }
+  .form-head { display: block; }
+  .form-head p { margin-top: 18px; }
+
+  .form { padding-inline: 20px; }
+  .courses-list li { border-top: 0; }
+  .courses-list li + li { margin-top: 20px; }
+  .form .courses-list { border-bottom: 0; }
+  .courses-list .form-row { grid-template-columns: minmax(0, 1fr) auto; padding: 0 0 16px; }
+  .courses-list .row-photo { grid-area: 1 / 1 / auto / -1; width: calc(100% + 40px); max-width: none; margin: 0 -20px 16px; }
+  .courses-list .row-name { font-size: 1.875rem; line-height: 1.04; }
+
+  .workshops { display: flex; flex-direction: column; align-items: stretch; }
+  .workshops-words { display: contents; }
+  .workshops-head { order: 1; padding-bottom: 28px; }
+  .prints-run { order: 2; }
+  .workshops ol { order: 3; margin-top: 40px; }
+  .workshops li::before { display: none; }
+  .prints-table { --w: min(76vw, 62svh); --h: calc(var(--w) / 1.5 + 50px); }
+  .print { padding: 8px 8px 0; font-size: 1rem; }
+  .workshops .row-name { font-size: var(--type-row); }
+  .form-row { column-gap: 14px; min-height: 76px; }
+  .form-row > svg { width: 22px; height: 22px; }
+
+  .enquire { display: block; padding: var(--breath) 0; }
+  .enquire > div:first-child { padding: 0 20px 28px; }
+  .enquire .letter-sheet { min-height: 0; margin: 0 10px; }
+}

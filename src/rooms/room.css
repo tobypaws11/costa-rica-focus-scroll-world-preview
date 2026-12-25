@@ -1,0 +1,118 @@
+/*
+One Montanoa, on every tab: deep volcanic forest, warm linen, antique gold.
+This is the only place that names the site's colours. A room sets its own type
+scale and composition; it never sets a palette.
+*/
+.room, .home-head {
+  /* Contrast on the forest: ink 17, soft 10, gold 9. */
+  --forest: #090d0b;
+  --forest-raised: #111713;
+  --linen: #ece7db;
+  --linen-sheet: #f4f0e6;
+  --moss: #233329;
+  --umber: #1d1511;
+
+  --room-ground: var(--forest);
+  --room-ink: #f3efe4;
+  --room-soft: #b9bdb2;
+  --room-accent: #d4aa43;
+  --room-paper: var(--forest-raised);
+  --room-rule: rgb(222 197 140 / 0.27);
+
+  --page-edge: clamp(20px, 4vw, 72px);
+  --edge: var(--page-edge);
+  --column: 24px;
+  --bar: 64px;
+  --type-fact: 0.9375rem;
+}
+.is-raised { --room-ground: var(--forest-raised); }
+/* A chapter for reading: a sheet of linen laid on the forest. Its even margins on
+   both sides are the same on every tab. Ink 14.6, soft 6.4, gold 5.1. */
+.is-linen {
+  --sheet: clamp(12px, 1.4vw, 28px);
+  --edge: calc(var(--page-edge) - var(--sheet));
+  --room-ground: var(--linen);
+  --room-ink: var(--umber);
+  --room-soft: #574c3f;
+  --room-accent: #7a5a12;
+  --room-paper: var(--linen-sheet);
+  --room-rule: rgb(29 21 17 / 0.27);
+  --clear: clamp(56px, 7vw, 112px); /* dark left between a sheet and a full-width picture */
+  margin-inline: var(--sheet);
+}
+.is-linen, .is-raised { background: var(--room-ground); color: var(--room-ink); }
+/* The names the site's shared components already read. */
+.room, .home-head, .is-linen, .is-raised {
+  --ink: var(--room-ink);
+  --ink-soft: var(--room-soft);
+  --ink-muted: var(--room-soft);
+  --ink-dark: var(--room-paper);
+  --gold: var(--room-accent);
+  --leaf: var(--room-accent);
+  --rule: var(--room-rule);
+  --rule-strong: var(--room-rule);
+  --rule-paper: var(--room-rule);
+  --volcanic: var(--room-ground);
+  --surface-footer: var(--room-ground);
+  --surface-paper: var(--room-paper);
+  --surface-paper-ink: var(--room-ink);
+  --surface-paper-muted: var(--room-soft);
+  --header-surface: var(--room-ground);
+  --gutter: var(--edge);
+}
+.room {
+  background: var(--room-ground);
+  color: var(--room-ink);
+  caret-color: var(--room-accent);
+  accent-color: var(--room-accent);
+}
+.room ::selection { background: var(--room-ink); color: var(--room-ground); }
+
+.room-main { outline: none; }
+:where(.room-main) :where(h1, h2, h3, p, figure, dl, dd) { margin: 0; }
+.room-main :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+.room-main h1 { font-size: var(--type-title); line-height: 0.9; letter-spacing: -0.04em; text-wrap: wrap; outline: none; }
+.room-main h2 { font-size: var(--type-section); line-height: 0.98; letter-spacing: -0.032em; }
+.room-main h3 { font-size: var(--type-statement); line-height: 1.04; letter-spacing: -0.026em; }
+/* One header on every tab. Over Home's film it is clear until the visitor scrolls. */
+:is(.room, .home-head) .site-header { min-height: var(--bar); height: var(--bar); padding-inline: var(--edge); }
+.home-head .site-header.is-overlay[data-solid="false"] { top: 0; }
+.room .site-header { background: var(--room-ground); border-bottom-color: var(--room-rule); }
+.room .site-header::before { display: none; }
+.room .wordmark img { filter: none; }
+:is(.room, .home-head) .wordmark img { width: auto; height: 58px; }
+:is(.room, .home-head) .site-header[data-solid="true"] .wordmark img { transform: none; }
+:is(.room, .home-head) :is(.desktop-nav a, .visit-link) { font-size: var(--type-fact); font-weight: 600; letter-spacing: 0; }
+.room .desktop-nav a[aria-current="page"] { color: var(--room-ink); }
+:is(.room, .home-head) .desktop-nav a::after { height: 2px; background: var(--room-accent); }
+:is(.room, .home-head) .visit-link { border-bottom-color: var(--room-accent); }
+.room .site-footer { border-top-color: var(--room-rule); padding-top: clamp(72px, 7vw, 112px); }
+.room .footer-signoff { padding-bottom: clamp(48px, 5vw, 80px); }
+.room .footer-grid { padding-block: clamp(44px, 4vw, 64px); }
+.room .site-footer .wordmark img { width: auto; height: 104px; }
+.room .footer-base { color: var(--room-soft); font-size: 0.875rem; }
+.room :is(.footer-gloss, .farm-clock, .site-footer nav, .site-footer address) { font-size: var(--type-fact); letter-spacing: 0; }
+
+@media (max-width: 860px) {
+  .room, .home-head { --page-edge: 20px; --bar: 56px; --column: 16px; }
+  /* On a phone the linen runs edge to edge. */
+  .is-linen { --sheet: 0px; }
+  :is(.room, .home-head) .site-header .wordmark img { width: auto; height: 50px; }
+  :is(.room, .home-head) .menu-toggle > span { font-size: var(--type-fact); font-weight: 600; letter-spacing: 0; }
+  html:has(:is(.room, .home-head) .menu-toggle[aria-expanded="true"]) { overflow: hidden; }
+  :is(.room, .home-head) .mobile-menu { display: flex; flex-direction: column; height: calc(100dvh - var(--bar) + 1px); max-height: none; padding: 0 20px calc(24px + env(safe-area-inset-bottom)); background: var(--room-ground); border: 0; box-shadow: none; }
+  :is(.room, .home-head) .mobile-menu > a { flex: 0 1 76px; min-height: 52px; border-bottom-color: var(--room-rule); font-size: 2.125rem; letter-spacing: -0.03em; }
+  :is(.room, .home-head) .mobile-menu > a[aria-current="page"] > span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+  :is(.room, .home-head) .mobile-menu .mobile-visit { flex: 0 0 56px; margin-top: auto; font-size: 1rem; letter-spacing: 0; }
+  :is(.room, .home-head) .mobile-contact { margin-top: 16px; padding: 0; color: var(--room-ink); font-size: 1rem; }
+  :is(.room, .home-head) .mobile-contact { gap: 0; }
+  :is(.room, .home-head) .mobile-contact a { display: inline-flex; align-items: center; min-height: 44px; }
+  .mobile-contact p { display: flex; gap: 24px; margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The site's reduced-motion rule leaves every nav underline showing. */
+  :is(.room, .home-head) .desktop-nav a:not([aria-current="page"], :hover, :focus-visible)::after { transform: scaleX(0); }
+}
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

@@ -16,7 +16,17 @@
       "source": "/vacation-rentals",
       "destination": "/stay",
       "permanent": true
-    }
+    },
+    { "source": "/specialty-coffee", "destination": "/coffee", "permanent": true },
+    { "source": "/2025/06/13/pachamama-estate", "destination": "/coffee", "permanent": true },
+    { "source": "/2025/06/13/pachamama-estate-2", "destination": "/coffee", "permanent": true },
+    { "source": "/2024/11/01/junto-al-rio-mill", "destination": "/coffee", "permanent": true },
+    { "source": "/2024/11/05/milenio", "destination": "/coffee", "permanent": true },
+    { "source": "/2024/11/01/montanoa", "destination": "/coffee", "permanent": true },
+    { "source": "/2024/11/01/becoming-a-coffee-connoisseur", "destination": "/academy", "permanent": true },
+    { "source": "/2025/06/10/intermediate-barista-course", "destination": "/academy", "permanent": true },
+    { "source": "/category/specialty-coffee", "destination": "/coffee", "permanent": true },
+    { "source": "/category/upcoming-event", "destination": "/academy", "permanent": true }
   ],
   "headers": [
     {
@@ -58,12 +68,6 @@
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
       ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
     }
   ]
 }

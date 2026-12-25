@@ -1,16 +1,65 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { createServer } from "vite";
+import { responsiveWidths } from "../src/responsive-manifest.js";
 import { canonicalUrl, defaultRobots, pageSeo, pageStructuredData, siteStructuredData, siteUrl, socialImage } from "../src/seo-data.js";
 
 const dist = resolve("dist");
-const shell = await readFile(resolve(dist, "index.html"), "utf8");
+const rawShell = await readFile(resolve(dist, "index.html"), "utf8");
+const stylesheet = rawShell.match(/<link rel="stylesheet" crossorigin href="([^"]+\.css)">/);
+const styledShell = stylesheet
+  ? rawShell.replace(
+    stylesheet[0],
+    `<style data-bundled-styles>${(await readFile(resolve(dist, stylesheet[1].replace(/^\/+/, "")), "utf8")).replaceAll("</style", "<\\/style")}</style>`,
+  )
+  : rawShell;
+const clientModule = styledShell.match(/<script type="module" crossorigin src="([^"]+)"><\/script>/);
+const shell = clientModule
+  ? styledShell.replace(
+    clientModule[0],
+    `<script>window.addEventListener("load",()=>{const start=()=>import("${clientModule[1]}");"requestIdleCallback"in window?requestIdleCallback(start,{timeout:800}):setTimeout(start,0)},{once:true})</script>`,
+  )
+  : styledShell;
 const vite = await createServer({
   appType: "custom",
   logLevel: "error",
   server: { middlewareMode: true, hmr: false, ws: false },
 });
-const { render } = await vite.ssrLoadModule("/src/entry-server.jsx");
+const { prepare, render } = await vite.ssrLoadModule("/src/entry-server.jsx");
+await prepare();
+
+// Each room is its own chunk. Its styles are inlined in its own page, so the first
+// paint never waits for a second file, and its script starts alongside the main one.
+const manifest = JSON.parse(await readFile(resolve(dist, ".vite/manifest.json"), "utf8"));
+await rm(resolve(dist, ".vite"), { recursive: true });
+function roomAssets(key, seen = new Set()) {
+  const chunk = manifest[key];
+  if (!chunk || chunk.isEntry || seen.has(key)) return [];
+  seen.add(key);
+  return [...(chunk.imports ?? []).flatMap((item) => roomAssets(item, seen)), ...(chunk.css ?? [])];
+}
+const rooms = {};
+for (const key of Object.keys(manifest)) {
+  const name = key.match(/^src\/rooms\/(\w+)\/\w+Room\.jsx$/)?.[1];
+  if (!name) continue;
+  const css = await Promise.all(roomAssets(key).map((file) => readFile(resolve(dist, file), "utf8")));
+  rooms[name === "home" ? "/" : `/${name}`] = { script: `/${manifest[key].file}`, css: css.join("").replaceAll("</style", "<\\/style") };
+}
+const routeHeroStems = {
+  "/about": "team-william",
+  "/farm": "farm-0112",
+  "/coffee": "about-0440",
+  "/academy": "academy-0337",
+  "/stay": "stay-0063",
+};
+// Must equal the hero's own `sizes`, or the browser downloads two files.
+const routeHeroSizes = {
+  "/about": "(max-width: 860px) 58vw, 31vw",
+  "/academy": "(max-width: 860px) 125vw, 72vw",
+  "/coffee": "(max-width: 860px) 150vw, 100vw",
+  "/farm": "(max-width: 860px) 78vw, 39vw",
+  "/stay": "(max-width: 860px) 120vw, 62vw",
+};
 
 function escapeAttribute(value) {
   return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -25,6 +74,21 @@ function replaceMeta(html, attribute, key, value) {
 function renderRoute(pathname, seo) {
   const url = canonicalUrl(pathname);
   let html = shell.replace(/<title>[^<]*<\/title>/, `<title>${escapeAttribute(seo.title)}</title>`);
+  const heroStem = routeHeroStems[pathname];
+  if (heroStem) {
+    const responsivePreload = `<link rel="preload" as="image" href="/assets/responsive/${heroStem}-1280.webp" imagesrcset="${responsiveWidths[heroStem].map((width) => `/assets/responsive/${heroStem}-${width}.webp ${width}w`).join(", ")}" imagesizes="${routeHeroSizes[pathname] ?? "(max-width: 860px) 55vw, 100vw"}" type="image/webp" fetchpriority="high" />`;
+    html = html.replace("</head>", `${responsivePreload}\n  </head>`);
+  }
+  if (pathname !== "/") {
+    // Home's film posters are only for home. A room whose first screen is type loads no picture.
+    const homePreloads = /<link\b(?=[^>]*rel="preload")(?=[^>]*as="image")(?=[^>]*href="\/assets\/video\/montanoa-descent-(?:mobile-)?poster\.webp")[^>]*\/>/g;
+    html = html.replace(homePreloads, "");
+  }
+  const room = rooms[pathname];
+  if (room) {
+    html = html.replace("</head>", `<style data-room-styles>${room.css}</style>\n  </head>`);
+    if (clientModule) html = html.replace(`import("${clientModule[1]}")`, `(import("${room.script}").catch(()=>{}),import("${clientModule[1]}"))`);
+  }
   html = replaceMeta(html, "name", "description", seo.description);
   html = replaceMeta(html, "name", "robots", defaultRobots);
   html = replaceMeta(html, "name", "googlebot", defaultRobots);
@@ -44,15 +108,28 @@ function renderRoute(pathname, seo) {
     /<script id="site-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/,
     `<script id="site-structured-data" type="application/ld+json">${JSON.stringify(siteStructuredData())}</script>`,
   );
-  html = html.replace('<div id="root"></div>', `<div id="root">${render(pathname)}</div>`);
+  const appMarkup = render(pathname).replace(/<link rel="preload" as="image"[^>]*\/>/g, "");
+  html = html.replace('<div id="root"></div>', `<div id="root" data-route="${pathname}">${appMarkup}</div>`);
   return html;
 }
 
 for (const [pathname, seo] of Object.entries(pageSeo)) {
   const output = pathname === "/" ? resolve(dist, "index.html") : resolve(dist, pathname.slice(1), "index.html");
   await mkdir(dirname(output), { recursive: true });
-  await writeFile(output, renderRoute(pathname, seo));
+  const html = renderRoute(pathname, seo);
+  await writeFile(output, html);
+  // Clean URLs resolve directly in both Vite preview and Vercel, without
+  // falling back to homepage HTML and forcing a client-side hydration repair.
+  if (pathname !== "/") await writeFile(resolve(dist, `${pathname.slice(1)}.html`), html);
 }
+
+// Unknown URLs get a real not-found document instead of homepage markup that
+// would fail to hydrate. Vercel serves dist/404.html with a 404 status.
+const notFound = renderRoute("/404", {
+  title: "Page not found | Montanoa",
+  description: "This page does not exist. Return to the Montanoa story or plan a visit to the farm in San Luis, Monteverde.",
+}).replace(/<meta name="(robots|googlebot)" content="[^"]*"\s*\/?>/g, '<meta name="$1" content="noindex" />');
+await writeFile(resolve(dist, "404.html"), notFound);
 
 const routeEntries = Object.keys(pageSeo);
 const lastModified = new Date().toISOString().slice(0, 10);
@@ -70,6 +147,12 @@ const llms = `# Montanoa
 - Specialty coffee: information about growing, harvesting, processing and evaluating Costa Rican coffee.
 - Montanoa Academy: coffee education, barista training, workshops and online learning.
 - Nature lodging: a hillside guest house near coffee fields and cloud-forest mountains.
+
+## Where to buy the coffee
+
+- Directly from the farm in San Luis, Monteverde.
+- At Kaffi, the family's specialty shop in Monteverde: https://www.instagram.com/kafficr
+- Shipped worldwide with DHL.
 
 ## Key pages
 

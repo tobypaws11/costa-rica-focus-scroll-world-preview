@@ -1,0 +1,126 @@
+/*
+The Story room: silver prints on the dark, and one long page of linen.
+Everything is scoped to .about-room; the shell comes from ../room.css.
+*/
+.about-room {
+  /* Fluid from 390px to 1440px. */
+  --type-title: clamp(3.625rem, 2.997rem + 2.571vw, 6.5rem);
+  --type-name: clamp(3.25rem, 2.507rem + 3.048vw, 7rem);
+  --type-section: clamp(2.25rem, 1.943rem + 2.286vw, 4.5rem);
+  --type-statement: clamp(1.625rem, 1.44rem + 0.762vw, 2.375rem);
+  --type-read: clamp(1.1875rem, 1.141rem + 0.19vw, 1.375rem);
+  --breath: clamp(96px, 11.5vw, 184px);
+}
+.about-room img { display: block; width: 100%; object-fit: cover; }
+.about-room section { scroll-margin-top: var(--bar); }
+.about-room section p { max-width: 34em; font-family: var(--font-display); font-size: var(--type-read); line-height: 1.45; }
+.about-room section .lead { max-width: 22em; font-size: var(--type-statement); line-height: 1.18; letter-spacing: -0.018em; }
+.about-room section .role { font-family: var(--font-body); font-size: 1rem; font-weight: 600; }
+.about-room :is(.william, .wilfredy, .kimberly) h2 { font-size: var(--type-name); line-height: 0.92; letter-spacing: -0.038em; }
+
+/* 1. The sitting. Two people, complete in the first paint. */
+.sitting { display: grid; grid-template-columns: minmax(0, 1fr) 31vw 24vw; column-gap: var(--column); height: 100svh; min-height: 640px; max-height: 1180px; padding: var(--bar) 0 0 var(--edge); }
+.sitting-words { align-self: end; padding-bottom: 40px; }
+.about-room .sitting h1 { font-size: min(var(--type-title), 5.9vw); line-height: 0.92; }
+.about-room .sitting-words p { max-width: 21em; margin-top: 26px; }
+.sitting figure { min-height: 0; }
+.sitting-william img { height: 100%; object-position: 50% 10%; }
+.sitting-wilfredy { display: flex; flex-direction: column; }
+.sitting-wilfredy img { flex: 1; min-height: 0; object-position: 62% 6%; }
+.sitting figcaption { display: grid; gap: 3px; padding: 16px var(--edge) 40px 0; font-size: var(--type-fact); }
+.sitting-credit { margin-top: 6px; color: var(--room-soft); }
+
+/* 2. The child and the school books */
+.dream { display: grid; grid-template-columns: 5fr 7fr; column-gap: calc(var(--column) + 3vw); padding: var(--breath) var(--edge); }
+.dream h2 { max-width: 8em; }
+.dream p + p { margin-top: 1.1em; }
+.about-room .dream p:first-child { max-width: 24em; margin-bottom: 1.1em; font-size: var(--type-section); line-height: 1.08; letter-spacing: -0.028em; }
+.about-room .dream h2 { font-size: var(--type-statement); line-height: 1.15; letter-spacing: -0.02em; }
+
+/* 3. William, and the hillside he planted */
+.william { display: grid; grid-template-columns: 58vw minmax(0, 1fr); column-gap: calc(var(--column) + 2vw); padding-bottom: var(--breath); }
+.william-land { height: 100%; min-height: min(100svh, 66vw); position: relative; }
+.william-land img { position: absolute; inset: 0; height: 100%; object-position: 46% 50%; filter: grayscale(1) brightness(1.45) contrast(1.12); }
+/* He stands beside the hillside, over his own name, in whatever height the words leave. */
+.william-words { display: flex; flex-direction: column; padding-right: var(--edge); }
+.william-portrait { flex: 1 1 0; min-height: 300px; max-width: 100%; aspect-ratio: 4 / 5; align-self: flex-start; margin-bottom: clamp(28px, 3vw, 48px); overflow: hidden; }
+.william-portrait img { height: 100%; object-position: 50% 26%; transform: scale(1.4); transform-origin: 22% 24%; filter: grayscale(1) contrast(1.08); }
+.about-room :is(.william-words, .wilfredy-words, .kimberly) .role { margin: 16px 0 34px; }
+.about-room .lead + p, .about-room .william-words p + p { margin-top: 1em; }
+.about-room .william-words .role + .lead { margin-top: 0; }
+
+/* 4. Wilfredy, still, and his years on one folded sheet */
+.wilfredy { margin-bottom: var(--clear); display: grid; grid-template: auto auto / minmax(0, 1fr) 38vw; column-gap: calc(var(--column) + 3vw); padding: var(--breath) 0 var(--breath) var(--edge); }
+.wilfredy-words { grid-area: 1 / 1; }
+.record-run { grid-area: 2 / 1; margin-top: clamp(64px, 7vw, 112px); scroll-margin-top: calc(var(--bar) + 24px); }
+.wilfredy-portrait { grid-area: 1 / 2 / span 2; position: sticky; top: var(--bar); align-self: start; height: calc(100svh - var(--bar)); max-height: 62vw; overflow: hidden; }
+/* Closer than in the opening: his face and the hands that write. */
+.wilfredy-portrait img { height: 100%; object-position: 50% 0; transform: scale(1.36); transform-origin: 56% 7%; }
+.record { position: relative; }
+.about-room .record h3 { margin-bottom: 20px; font-size: clamp(1.5rem, 1.42rem + 0.32vw, 1.875rem); line-height: 1.15; letter-spacing: -0.018em; text-wrap: balance; }
+.fold { position: relative; display: grid; grid-template-columns: minmax(76px, 1fr) 6fr; column-gap: var(--column); padding: 15px clamp(18px, 2vw, 32px) 16px; background: var(--linen-sheet); box-shadow: 0 0 0 0.5px rgb(29 21 17 / 0.2), 0 2px 5px rgb(29 21 17 / 0.1); transform-origin: 50% 0; --shade: 0; }
+.fold :is(dt, dd) { font-family: var(--font-display); font-size: clamp(1.25rem, 1.17rem + 0.33vw, 1.5625rem); line-height: 1.18; letter-spacing: -0.015em; }
+.fold dt { grid-row: 1 / span 9; font-variant-numeric: lining-nums tabular-nums; }
+.fold dd { grid-column: 2; }
+.fold dd + dd { margin-top: 10px; }
+.fold dd span { display: block; margin-top: 2px; color: var(--room-soft); font-family: var(--font-body); font-size: var(--type-fact); line-height: 1.4; letter-spacing: 0; }
+/* The crease: paper that has been folded turns a little from the light just below it. */
+.fold + .fold::before { position: absolute; inset: 0 0 auto; height: 24px; background: linear-gradient(rgb(29 21 17 / 0.11), rgb(29 21 17 / 0.025) 8px, transparent); content: ""; pointer-events: none; }
+.fold + .fold::after { position: absolute; inset: 0; background: rgb(29 21 17); opacity: calc(var(--shade) * 0.3); content: ""; pointer-events: none; }
+
+/* Must match the media query in Record.jsx. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (scripting: enabled) {
+  .record-run { height: calc(var(--stage) + 100svh * var(--screens)); --stage: 100svh; scroll-margin-top: calc(100svh - var(--stage)); }
+  .record-stage { position: sticky; top: calc(100svh - var(--stage)); height: var(--stage); padding: calc(var(--bar) + 20px) 0 28px; }
+}
+
+/* 5. Kimberly, and the colour arrives */
+.kimberly > img { height: min(100svh, 66.7vw); object-position: 50% 40%; }
+.kimberly > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--column) + 3vw); padding: clamp(32px, 4vw, 64px) var(--edge) var(--breath); }
+
+.plan { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; margin-top: 32px; padding: 0 24px; background: var(--room-accent); color: var(--forest); font-weight: 600; text-decoration: none; transition: background-color 120ms ease-out; }
+.plan:hover { background: var(--room-ink); }
+
+/* Phone: composed for 390 x 844. */
+@media (max-width: 860px) {
+  .sitting { grid-template-columns: 58vw minmax(0, 1fr); column-gap: 0; height: auto; min-height: 0; max-height: none; padding: calc(var(--bar) + 12px) 0 0; }
+  .sitting-words { display: contents; }
+  .about-room .sitting h1 { grid-column: 1 / -1; padding: 0 20px 20px; font-size: var(--type-title); }
+  .about-room .sitting-words p { grid-area: 4 / 1 / auto / -1; margin: 28px 20px 0; }
+  .sitting-william { grid-area: 2 / 1; height: clamp(320px, calc(100svh - var(--bar) - 32px - 3.7 * var(--type-title)), 124vw); }
+  .sitting-wilfredy { display: contents; }
+  .sitting-wilfredy img { grid-area: 2 / 2; align-self: end; height: 72%; }
+  .sitting figcaption { grid-area: 3 / 1 / auto / -1; padding: 14px 20px 0; }
+
+  .dream, .william, .wilfredy, .kimberly > div { display: block; }
+  .about-room .dream p:first-child { margin-top: 24px; font-size: 2rem; line-height: 1.12; }
+  .william-land { height: 118vw; min-height: 0; }
+  .william-words { display: block; padding: 12px 20px 0; }
+  .william-portrait { min-height: 0; margin: 0 -20px 28px; max-width: none; }
+  .about-room :is(.william-words, .wilfredy-words, .kimberly) .role { margin: 12px 0 24px; }
+  .wilfredy { padding: var(--breath) 0; }
+  .wilfredy-words { padding: 0 20px 36px; }
+  .wilfredy-portrait { position: static; height: 118vw; max-height: none; }
+  .record-run { margin-top: 32px; }
+  .record { padding: 0 20px; }
+  .fold { grid-template-columns: 58px 1fr; column-gap: 14px; margin: 0 -8px; padding: 14px 16px; }
+  .kimberly > img { height: 100vw; object-position: 38% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) { .plan { transition: none; } }
+
+/* Phone: he keeps the top of the window, and the sheet is drawn up under the photograph. */
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) and (min-height: 600px) and (scripting: enabled) {
+  .wilfredy-portrait { position: sticky; top: 0; z-index: 2; height: 40svh; }
+  .record-run { margin-top: 0; --stage: 60svh; }
+  .record-stage { padding: 22px 0 20px; }
+  /* On a phone, Safari colours the strip behind its toolbar from anything pinned at the foot of
+     the screen, and keeps it. This clear lip is what it finds instead, so it goes on using the
+     body's colour (foot.js) and never a sheet's or a print's. */
+  .record-run { display: flex; flex-direction: column; }
+  .record-stage { flex: none; }
+  .record-run::after { position: sticky; z-index: 1; bottom: 0; flex: none; height: 12px; margin-top: auto; content: ""; }
+}
+@media (min-width: 600px) and (max-width: 860px) {
+  .wilfredy-portrait img { transform: none; }
+}

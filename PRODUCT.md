@@ -25,8 +25,8 @@ Visitors often evaluate the experience on travel-planning devices, including pho
 ## Capabilities and Constraints
 
 - React implementation.
-- Six approved chapters: The Golden Bean, Into the Farm, Grown With the Forest, From Cherry to Cup, Knowledge That Unites, and Stay Where It Begins.
-- Google Flow / Veo supplies the photographic transition footage.
+- The homepage hero is one film, ending on the Montanoa valley frame. The family section follows it directly.
+- The homepage opens on the family's hands photograph. One generated flight (Kling, via Higgsfield) falls from it into a cherry and lands on real drone footage of the valley. The earlier Google Flow / Veo clips are retired.
 - Desktop is the native cinematic experience; mobile is a beta with lighter encodes, center-safe crops, safe-area layout, and hardened video seeking.
 - Essential text and calls to action remain semantic HTML rather than being baked into imagery.
 - Reduced-motion visitors receive a static, normally flowing version of the story.
@@ -37,7 +37,7 @@ Visitors often evaluate the experience on travel-planning devices, including pho
 - Display name: Montanoa.
 - Existing phrase: "In coffea veritas."
 - Existing subject matter: family coffee farm, biodiversity, specialty coffee, Academy, lodging, and Monteverde.
-- Preserve the supplied hands-and-coffee image as the opening visual truth.
+- Preserve the supplied hands-and-coffee photograph as the opening visual truth.
 - Tone: honest, grounded, knowledgeable, welcoming, and never resort-like or artificially luxurious.
 
 ## Evidence on Hand

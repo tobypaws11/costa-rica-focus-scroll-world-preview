@@ -1,0 +1,38 @@
+.farm-timeline { padding: clamp(100px, 12vw, 180px) var(--gutter) clamp(90px, 10vw, 150px); background: var(--surface-paper); color: var(--surface-paper-ink); }
+.farm-timeline > h2 { max-width: 13ch; margin-bottom: clamp(56px, 7vw, 100px); }
+.farm-timeline ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule-paper); }
+
+.timeline-entry {
+  --d: calc(var(--p) - var(--i) - 0.5);
+  --ink-on: clamp(0, calc(1.45 - max(var(--d), calc(var(--d) * -1)) * 1.15), 1);
+  display: grid;
+  grid-template-columns: minmax(220px, 0.42fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 110px);
+  align-items: start;
+  padding: clamp(40px, 5vw, 64px) 0;
+  border-bottom: 1px solid var(--rule-paper);
+  opacity: calc(0.3 + 0.7 * var(--ink-on));
+  transition: opacity 180ms linear;
+}
+.timeline-mark p { margin: 0; font-family: var(--font-display); font-size: clamp(3.2rem, 6.4vw, 6rem); font-weight: 430; line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: lining-nums; translate: calc((1 - var(--ink-on)) * -10px) 0; transition: translate 360ms var(--ease-focus); }
+.timeline-mark span { display: block; margin-top: 14px; color: #4f6b3c; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.timeline-text { max-width: 60ch; padding-top: 6px; }
+.timeline-text p { margin: 0; font-size: clamp(1.04rem, 1.3vw, 1.2rem); line-height: 1.72; }
+.timeline-text p + p { margin-top: 18px; }
+.timeline-text.has-portrait { display: grid; grid-template-columns: clamp(104px, 9vw, 150px) minmax(0, 1fr); gap: clamp(20px, 2.4vw, 36px); max-width: 78ch; }
+.timeline-text figure { margin: 0; }
+.timeline-text figure img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; background: #cfd0c6; }
+.timeline-text figcaption { margin-top: 8px; color: var(--surface-paper-muted); font-family: var(--font-display); font-size: 0.98rem; }
+
+@media (max-width: 860px) {
+  .farm-timeline { padding-block: 88px 72px; }
+  .timeline-entry { grid-template-columns: 1fr; gap: 16px; padding: 34px 0; }
+  .timeline-mark p { font-size: clamp(2.8rem, 13vw, 3.8rem); }
+  .timeline-mark span { margin-top: 10px; }
+  .timeline-text p { font-size: 1rem; }
+  .timeline-text.has-portrait { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-entry { opacity: 1; }
+  .timeline-mark p { translate: none; }
+}

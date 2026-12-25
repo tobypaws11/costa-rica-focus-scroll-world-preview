@@ -1,0 +1,164 @@
+/*
+The Coffee room: a cupping table with five places laid, and their labels on linen.
+The tasting notes are the largest words after the title.
+*/
+.coffee-room {
+  /* Fluid from 390px to 1440px. */
+  --type-title: clamp(3.5rem, 1.98rem + 6.24vw, 10rem);
+  --type-note: clamp(3.5rem, 2.386rem + 4.571vw, 8.5rem);
+  --type-section: clamp(2.25rem, 1.943rem + 2.286vw, 4.5rem);
+  --type-statement: clamp(1.625rem, 1.44rem + 0.762vw, 2.375rem);
+  --type-read: clamp(1.1875rem, 1.141rem + 0.19vw, 1.375rem);
+  --breath: clamp(96px, 11.5vw, 184px);
+}
+
+.coffee-room section p { font-family: var(--font-display); font-size: var(--type-read); line-height: 1.45; }
+.coffee-room svg { flex: none; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.75; }
+.coffee-room .room-main :is(a, button, .seed-rail):focus-visible { outline: 3px solid var(--room-accent); outline-offset: 3px; }
+.coffee-room :is(.past, .lots-head, .trace-back, .find) { display: grid; grid-template-columns: minmax(0, 27fr) minmax(0, 62fr); column-gap: clamp(24px, 4vw, 72px); }
+
+/* 1. The table, with five places */
+.table { display: flex; flex-direction: column; height: 100svh; min-height: 620px; max-height: 1400px; padding-top: calc(var(--bar) + 28px); }
+.table h1 { padding: 0 var(--edge) 0.4em; font-size: min(6.1vw, 13svh, 10rem); }
+.table img { display: block; flex: 1; width: 100%; min-height: 0; object-fit: cover; object-position: 50% 80%; }
+.places { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-inline: calc(var(--edge) - 20px); }
+.places a { display: block; padding: 16px 20px 22px; color: inherit; text-decoration: none; }
+.places a + a { box-shadow: -1px 0 var(--room-rule); }
+.places strong { display: block; font-family: var(--font-display); font-size: 1.375rem; font-weight: 400; line-height: 1.15; letter-spacing: -0.015em; }
+.places span { display: block; margin-top: 4px; color: var(--room-soft); font-size: var(--type-fact); line-height: 1.35; }
+.places a:focus-visible { outline-offset: -4px !important; }
+@media (hover: hover) { .places a:hover strong { text-decoration: underline 2px; text-underline-offset: 0.2em; } }
+
+/* 2. 1820 */
+.past { padding: var(--breath) var(--edge) 0; }
+.past p { max-width: 32em; }
+.past p + p { margin-top: 1em; }
+.coffee-room .past .past-first { max-width: 17em; margin-bottom: 0.9em; font-size: calc(var(--type-statement) * 1.26); line-height: 1.1; letter-spacing: -0.026em; text-wrap: balance; }
+
+/* 3. Seven steps along one line. The pictures stand on a shared edge. */
+.seed { padding-top: var(--breath); }
+.seed-head { padding-inline: var(--edge); }
+.seed-head h2 + p { margin-top: 18px; }
+.seed-names { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 22px; }
+.seed-names button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--room-soft); font: 400 1rem/1.2 var(--font-body); cursor: pointer; }
+.seed-names button:is([aria-current], :hover) { color: var(--room-ink); }
+.seed-names button[aria-current] { text-decoration: underline 2px var(--room-accent); text-underline-offset: 0.5em; }
+@media (scripting: none) { .seed-names { display: none; } }
+.seed-rail { display: flex; gap: var(--column); margin: 0; padding: 32px var(--edge) 20px; overflow-x: auto; overscroll-behavior-x: contain; list-style: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); scrollbar-width: none; cursor: grab; }
+.seed-rail::-webkit-scrollbar { display: none; }
+.seed-rail[data-held] { cursor: grabbing; scroll-snap-type: none; user-select: none; -webkit-user-select: none; }
+.seed-rail li { display: grid; grid-template-rows: min(66svh, 720px) auto 1fr; flex: none; width: calc(min(var(--share) * 1svh, var(--share) * 10.9px) * var(--ratio)); scroll-snap-align: start; }
+.seed-rail img { display: block; align-self: end; width: 100%; height: auto; aspect-ratio: var(--ratio); object-fit: cover; }
+.seed-rail h3 { margin-top: 18px; }
+.coffee-room .seed-rail p { max-width: 25em; margin-top: 8px; color: var(--room-soft); font-size: 1.125rem; }
+
+/* 4. Five coffees. What each tastes of is the thing to read. */
+.lots { margin-top: var(--breath); padding: var(--breath) var(--edge) clamp(24px, 3vw, 48px); }
+.lots-head { align-items: end; padding-bottom: clamp(56px, 6vw, 96px); }
+.lots-head { grid-template-columns: minmax(0, 62fr) minmax(0, 27fr); }
+.lots-head h2 { max-width: 9em; }
+.lot { --size: min(var(--type-note), 7.6vw); position: relative; padding: 28px 0 clamp(56px, 6vw, 96px); border-top: 1px solid var(--room-rule); }
+.lot-place { position: absolute; top: 0; scroll-margin-top: var(--bar); }
+.lot dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 32px; }
+.lot dl div { padding: 9px 0; border-top: 1px solid var(--room-rule); font-size: var(--type-fact); line-height: 1.45; }
+.lot dt { color: var(--room-soft); }
+.coffee-room .room-main :is(.lot, .find, .lots-head) a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: inherit; font-weight: 600; text-decoration: underline 2px var(--room-accent); text-underline-offset: 0.35em; }
+.lot a { margin-top: 14px; }
+.coffee-room .lot .lot-notes { margin-top: 0.12em; font-size: var(--size); line-height: 0.98; letter-spacing: -0.042em; }
+.lot-notes > span:not(.visually-hidden) { display: block; }
+/* Without script the five coffees are simply listed, and the drawing is left out. */
+.tasting-names, .tasting-cherry { display: none; }
+
+@media (scripting: enabled) {
+  .tasting { position: relative; display: grid; grid-template-columns: minmax(0, 15fr) minmax(0, 30fr) minmax(0, 44fr); column-gap: clamp(24px, 4vw, 72px); padding: 28px 0 clamp(40px, 5vw, 80px); border-top: 1px solid var(--room-rule); }
+  .tasting-names { display: grid; align-content: start; }
+  .tasting-names button { padding: 11px 0; border: 0; border-bottom: 1px solid var(--room-rule); background: none; color: var(--room-soft); font: 400 1.375rem/1.15 var(--font-display); letter-spacing: -0.015em; text-align: left; cursor: pointer; }
+  .tasting-names button:first-child { padding-top: 0; }
+  .tasting-names span { display: block; margin-top: 3px; font: 400 var(--type-fact)/1.35 var(--font-body); letter-spacing: 0; }
+  .tasting-names button:is(:hover, [aria-selected="true"]) { color: var(--room-ink); }
+  .tasting-names button[aria-selected="true"] { box-shadow: 0 2px var(--room-accent); }
+  .tasting-cherry { --flesh: var(--room-accent); --wash-red: #7c1a27; --wash-amber: #cf8f2e; display: block; min-width: 0; }
+  .tasting-cherry canvas { display: block; width: 100%; height: min(34vw, 54svh, 560px); }
+  .tasting-cherry figcaption { display: grid; margin-top: 18px; }
+  .tasting-cherry figcaption > div { grid-area: 1 / 1; visibility: hidden; }
+  .tasting-cherry figcaption > div[data-shown] { visibility: visible; }
+  .coffee-room .tasting-cherry p { max-width: 24em; font-size: 1.125rem; line-height: 1.4; }
+  .tasting-cherry strong { font-weight: 400; color: var(--room-accent); }
+  .tasting-cherry [data-process="Natural"] strong { color: var(--wash-red); }
+  .coffee-room .tasting-cherry .drying { margin-top: 14px; color: var(--room-soft); font: 400 var(--type-fact)/1.4 var(--font-body); }
+  /* Five weeks on a hairline. */
+  .drying span { position: relative; display: flex; justify-content: space-between; align-items: center; height: 14px; margin-bottom: 8px; }
+  .drying span::before { position: absolute; inset: 50% 0 auto; height: 1px; background: var(--room-rule); content: ""; }
+  .drying span::after { position: absolute; top: calc(50% - 1px); left: 0; width: calc(var(--weeks) * 20%); height: 3px; background: var(--room-ink); content: ""; }
+  .drying span[data-open]::after { mask-image: linear-gradient(90deg, #000 82%, transparent); }
+  .drying i { width: 1px; height: 9px; background: var(--room-soft); }
+
+  .lot { grid-area: 1 / 3; position: static; display: flex; flex-direction: column; min-width: 0; padding: 0; border: 0; visibility: hidden; }
+  .lot[data-chosen] { visibility: visible; }
+  .lot a { align-self: flex-start; }
+  .lot dl { margin-top: auto; padding-top: 32px; }
+}
+/* New notes soak in from the left, all at once, like ink into the paper. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .lot[data-chosen] .lot-notes { mask: linear-gradient(100deg, #000 40%, transparent 60%) 0 0 / 260% 100% no-repeat; }
+  .tasting[data-pressed] .lot[data-chosen] .lot-notes { animation: ink-soaks 420ms cubic-bezier(0.22, 0.8, 0.2, 1) backwards; }
+}
+@keyframes ink-soaks { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
+
+/* 5. How to read a label */
+.trace-back { padding: var(--breath) var(--edge); }
+.trace-back > div p { max-width: 22em; margin-top: 20px; }
+.trace-back dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 72px); }
+.trace-back dl div { padding: 18px 0 26px; border-top: 1px solid var(--room-rule); }
+.trace-back dt { font-family: var(--font-display); font-size: var(--type-statement); line-height: 1.1; letter-spacing: -0.022em; }
+.trace-back dd { max-width: 27em; margin-top: 8px; color: var(--room-soft); font-size: 1rem; line-height: 1.5; }
+
+/* 6. The pour, and where to find it */
+.pour > div { position: relative; height: min(100svh, 56.25vw); overflow: hidden; }
+.pour :is(img, video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 60%; }
+.pour video { opacity: 0; }
+.pour video[data-playing] { opacity: 1; }
+.pour figcaption { padding: 10px var(--edge) 0; color: var(--room-soft); font-size: var(--type-fact); line-height: 1.4; }
+.find { scroll-margin-top: 0; padding: clamp(72px, 8vw, 128px) var(--edge) var(--breath); }
+.find ul { margin: 0 0 20px; padding: 0; list-style: none; border-bottom: 1px solid var(--room-rule); }
+.find li { padding: 12px 0; border-top: 1px solid var(--room-rule); font-family: var(--font-display); font-size: var(--type-statement); line-height: 1.15; letter-spacing: -0.02em; }
+.find li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 28px; }
+.coffee-room .room-main .find li a { font: 600 1rem/1.2 var(--font-body); letter-spacing: 0; }
+
+/* Phone: composed for 390 x 844. */
+@media (max-width: 860px) {
+  .coffee-room :is(.past, .lots-head, .trace-back, .find) { display: block; }
+  .table { height: auto; min-height: 0; max-height: none; padding-top: calc(var(--bar) + 16px); }
+  .table h1 { max-width: calc(5.7em + 40px); padding: 0 20px 22px; font-size: var(--type-title); }
+
+  .table img { flex: none; height: clamp(260px, 46svh, 560px); object-position: 50% 58%; }
+  .places { display: flex; overflow-x: auto; padding: 0 0 0 4px; scrollbar-width: none; }
+  .places::-webkit-scrollbar { display: none; }
+  .places a { flex: 0 0 62vw; max-width: 280px; padding: 16px 16px 20px; }
+
+  .past h2, .lots-head h2 { margin-bottom: 28px; }
+  .seed-names { display: none; }
+  .seed-rail { display: block; padding: 32px 0 0; overflow: visible; cursor: auto; }
+  .seed-rail li { display: block; width: auto; }
+  .seed-rail li + li { margin-top: 52px; }
+  .seed-rail :is(h3, p) { margin-inline: 20px; }
+
+  .lots-head { padding-bottom: 48px; }
+  .lot { --size: var(--type-note); }
+  .trace-back dl { display: block; margin-top: 36px; }
+  .pour > div { height: auto; aspect-ratio: 4 / 5; }
+  .pour :is(img, video) { object-position: center; }
+  .find h2 { margin-bottom: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .pour video { display: none; } }
+
+@media (scripting: enabled) and (max-width: 860px) {
+  .tasting { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+  .tasting-names { display: flex; gap: 24px; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); overflow-x: auto; scrollbar-width: none; }
+  .tasting-names button, .tasting-names button:first-child { flex: none; padding: 14px 0 12px; border: 0; white-space: nowrap; }
+  .tasting-names button[aria-selected="true"] { box-shadow: inset 0 -2px var(--room-accent); }
+  .tasting-cherry { margin-top: 24px; }
+  .tasting-cherry canvas { height: min(74vw, 40svh); }
+  .lot { grid-area: 3 / 1; margin-top: 30px; }
+}

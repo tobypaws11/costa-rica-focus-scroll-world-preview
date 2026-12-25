@@ -1,0 +1,79 @@
+/* Composer: a letter to the family, written beside the choices that shape it. */
+.composer { padding: clamp(96px, 11vw, 168px) var(--gutter); background: var(--volcanic); border-top: 1px solid rgb(255 255 255 / 0.1); color-scheme: dark; }
+.composer-head { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(260px, 0.7fr); align-items: end; gap: 7vw; margin-bottom: clamp(48px, 6vw, 84px); }
+.composer-head h2 { margin: 0; max-width: 12ch; font-family: var(--font-display); font-size: clamp(2.8rem, 5vw, 5rem); font-weight: 430; line-height: 0.95; letter-spacing: -0.03em; text-wrap: balance; }
+.composer-head p { max-width: 48ch; margin: 0; color: var(--ink-soft); line-height: 1.7; }
+.composer-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 0.82fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+
+.composer-form { display: grid; gap: 30px; }
+.composer-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 30px; }
+.composer-field { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.composer-label { padding: 0; color: var(--ink-soft); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.composer-field input[type="date"], .composer-field input[type="text"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.36);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 200ms ease-out;
+}
+.composer-field input:focus-visible { outline: none; border-bottom-color: var(--gold); box-shadow: 0 1px 0 var(--gold); }
+.composer-field input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.85) sepia(0.6) saturate(3) hue-rotate(5deg); cursor: pointer; opacity: 0.8; }
+
+.segmented > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.segmented label { position: relative; display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border: 1px solid rgb(255 255 255 / 0.3); cursor: pointer; font-size: 0.86rem; transition: background-color 220ms ease-out, border-color 220ms ease-out, color 220ms ease-out; }
+.segmented label:hover { border-color: rgb(255 255 255 / 0.6); }
+.segmented label.is-checked { border-color: var(--gold); background: var(--gold); color: var(--ink-dark); font-weight: 600; }
+.segmented input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.segmented label:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.stepper { display: inline-flex; align-items: center; width: fit-content; border: 1px solid rgb(255 255 255 / 0.3); }
+.stepper button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; transition: background-color 180ms ease-out; }
+.stepper button:hover:not(:disabled) { background: rgb(255 255 255 / 0.06); }
+.stepper button:active:not(:disabled) { background: rgb(255 255 255 / 0.12); }
+.stepper button:disabled { color: rgb(255 255 255 / 0.28); cursor: not-allowed; }
+.stepper svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; }
+.stepper output { min-width: 44px; text-align: center; font-family: var(--font-display); font-size: 1.5rem; font-variant-numeric: lining-nums tabular-nums; }
+
+.composer-check { position: relative; display: inline-flex; align-items: center; gap: 14px; width: fit-content; min-height: 44px; cursor: pointer; font-size: 0.94rem; }
+.composer-check input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.composer-box { display: grid; place-items: center; width: 22px; height: 22px; flex: 0 0 auto; border: 1px solid rgb(255 255 255 / 0.5); transition: background-color 200ms ease-out, border-color 200ms ease-out; }
+.composer-box svg { width: 16px; height: 16px; fill: none; stroke: var(--ink-dark); stroke-width: 2; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 260ms var(--ease-focus); }
+.composer-check input:checked + .composer-box { border-color: var(--gold); background: var(--gold); }
+.composer-check input:checked + .composer-box svg { stroke-dashoffset: 0; }
+.composer-check input:focus-visible + .composer-box { outline: 2px solid var(--gold); outline-offset: 3px; }
+.composer-warning, .composer-note { margin: 0; font-size: 0.875rem; line-height: 1.45; text-wrap: pretty; }
+.composer-warning { color: var(--composer-warning, #f0a184); font-weight: 600; }
+.composer-note { max-width: 26ch; color: var(--ink-soft); }
+:is(.composer-warning, .composer-note):empty { display: none; }
+.composer-field input[aria-invalid="true"] { border-bottom-color: var(--composer-warning, #f0a184); }
+.composer-hint { margin: -12px 0 0; color: var(--ink-soft); font-size: 0.82rem; }
+
+.composer-letter { position: sticky; top: 110px; padding: clamp(28px, 3vw, 44px); background: var(--surface-paper); color: var(--surface-paper-ink); box-shadow: 0 30px 60px rgb(0 0 0 / 0.35); }
+.composer-letter::before { content: ""; position: absolute; inset: 10px; border: 1px solid var(--rule-paper); pointer-events: none; }
+.composer-letter-label { margin: 0 0 18px; color: var(--surface-paper-muted); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.composer-letter-body { min-height: 7.5em; margin: 0; font-family: var(--font-display); font-size: clamp(1.3rem, 1.8vw, 1.62rem); line-height: 1.38; letter-spacing: -0.01em; white-space: pre-line; text-wrap: pretty; }
+.composer-actions { position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.composer-actions .action { gap: 9px; }
+.composer-actions .action-secondary { border-color: rgb(22 27 23 / 0.4); color: var(--surface-paper-ink); }
+.composer-actions .action-secondary:hover { border-color: var(--surface-paper-ink); }
+.composer-actions .action-primary:hover { background: var(--surface-paper-ink); color: var(--ink); }
+.composer-fineprint { position: relative; margin: 16px 0 0; color: var(--surface-paper-muted); font-size: 0.78rem; }
+
+@media (max-width: 860px) {
+  .composer { padding-block: 80px; }
+  .composer-head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 44px; }
+  .composer-body { grid-template-columns: 1fr; gap: 40px; }
+  .composer-row { grid-template-columns: 1fr 1fr; gap: 24px 18px; }
+  .composer-row > .composer-field:first-child { grid-column: 1 / -1; }
+  .composer-letter { position: relative; top: auto; }
+  .segmented label { padding: 0 14px; font-size: 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .composer-box svg { transition: none; }
+}

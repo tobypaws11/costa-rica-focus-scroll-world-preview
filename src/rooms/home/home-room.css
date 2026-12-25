@@ -1,0 +1,120 @@
+/*
+Home after the film: the one night room. Pictures hang on the dark wall at full
+brightness and every word sits beside them, never on them.
+*/
+.home-room {
+  /* Fluid from 390px to 1440px. */
+  --type-section: clamp(2.625rem, 1.836rem + 3.238vw, 6.5rem);
+  --type-statement: clamp(2rem, 1.721rem + 1.143vw, 3.5rem);
+  --type-read: clamp(1.1875rem, 1.141rem + 0.19vw, 1.375rem);
+  --breath: clamp(96px, 12.5vw, 200px);
+}
+.home-room section p { font-family: var(--font-display); font-size: var(--type-read); line-height: 1.45; }
+.home-room section h2 { line-height: 0.96; letter-spacing: -0.038em; }
+.home-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 20px; font-size: 1rem; font-weight: 600; text-decoration: underline 1px var(--room-accent); text-underline-offset: 0.4em; }
+.home-link svg { width: 18px; height: 18px; fill: none; stroke: var(--room-accent); stroke-width: 1.75; }
+@media (hover: hover) { .home-link:hover { text-decoration-thickness: 2px; } }
+
+/* 1. William. As written here it is the finished picture, still and in the flow. */
+.planter-stage { display: grid; grid-template: 1fr auto / minmax(0, 1fr) 42vw; column-gap: 5vw; padding: var(--breath) 0 0 var(--edge); }
+.planter h2 { max-width: 8.6em; }
+.planter-words { align-self: end; max-width: 27rem; }
+.planter strong { font-weight: 400; color: var(--room-accent); }
+.planter-valley { display: none; }
+.planter-portrait { grid-area: 1 / 2 / span 2; }
+.planter-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+
+/* 2. The wall. The coffee hangs lower, beside the farm, under the farm's own caption. */
+.wall { padding-top: var(--breath); }
+.wall-head { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; align-items: end; gap: 24px 5vw; padding: 0 var(--edge) clamp(48px, 6vw, 96px); }
+.work { position: relative; display: grid; column-gap: 4vw; }
+.work img { display: block; width: 100%; height: auto; }
+.work .rack-soft { display: none; }
+.work h3 { max-width: 11em; }
+.work ul { margin: 18px 0 0; padding: 0; list-style: none; color: var(--room-soft); font-size: 1rem; line-height: 1.6; }
+/* The whole work opens its room. */
+.work .home-link::after { content: ""; position: absolute; inset: 0; }
+.work-farm { grid-template-columns: 36vw minmax(0, 1fr); margin-left: var(--edge); margin-right: var(--edge); }
+.work-coffee { width: 46vw; margin: -24vw 0 0 auto; }
+.work-coffee > .work-words { padding: 24px var(--edge) 0 0; }
+:is(.work-academy, .work-stay) { align-items: end; margin-top: clamp(72px, 8vw, 128px); }
+.work-academy { grid-template-columns: 46vw minmax(0, 1fr); margin-inline: var(--edge); }
+.work-stay { grid-template-columns: minmax(0, 1fr) 52vw; margin-left: var(--edge); }
+.work-stay .rack-picture { grid-area: 1 / 2; }
+.work-stay > .work-words { grid-area: 1 / 1; }
+
+/* 3. Dusk. The photograph ends in a black hill, and the page goes on from it. */
+.dusk { display: grid; grid-template-columns: minmax(0, 1fr) 26rem; align-items: end; gap: 28px 5vw; padding: var(--breath) var(--edge); }
+.dusk figure { grid-column: 1 / -1; margin-inline: calc(-1 * var(--edge)); }
+.dusk img { display: block; width: 100%; height: min(60vw, 100svh); object-fit: cover; object-position: 50% 62%; mask-image: linear-gradient(#000 84%, transparent); }
+.dusk figcaption { padding: 12px var(--edge) clamp(20px, 3vw, 48px); color: var(--room-soft); font-size: var(--type-fact); }
+.dusk h2 { max-width: 9em; }
+.dusk .action { min-height: 56px; margin-top: 28px; padding: 0 24px; font-size: 1rem; }
+
+/* Phone: composed for 390 x 844. */
+@media (max-width: 860px) {
+  .wall-head, .dusk { display: block; }
+  .planter-stage { grid-template: auto auto auto / minmax(0, 1fr); padding: var(--breath) 0 0; }
+  .planter h2, .planter-words { margin-inline: 20px; }
+  .planter-words { order: 3; padding-top: 24px; }
+  .planter-portrait { grid-area: auto; width: 84vw; margin: 40px 0 0 auto; }
+  .wall-head { padding: 0 20px 44px; }
+  .wall-head p { margin-top: 20px; }
+  .work, .work-farm, .work-coffee, .work-academy, .work-stay { display: block; width: auto; margin: 0; }
+  .work > .work-words, .work-coffee > .work-words { padding: 20px 20px 0; }
+  .work + .work { margin-top: 72px; }
+  :is(.work-coffee, .work-stay) .rack-picture { width: 84vw; margin-left: auto; }
+  .dusk { padding: var(--breath) 20px; }
+  .dusk figure { margin-inline: -20px; }
+  .dusk img { height: 118vw; object-position: 80% 50%; }
+  .dusk figcaption { padding: 12px 20px 36px; }
+  .dusk p { margin-top: 20px; }
+}
+
+/* The passage (William.jsx). The section starts over the film's resting last frame,
+   and its stage holds still for one screen while the frame narrows. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (scripting: enabled) {
+  .home-room.room-main { background: none; }
+  .planter { position: relative; height: calc(100dvh + 145vh); margin-top: calc(-100lvh - 20vh); pointer-events: none; }
+  .planter[data-open="true"] { pointer-events: auto; }
+  .planter-stage { position: sticky; top: 0; isolation: isolate; overflow-x: clip; height: 100dvh; padding-top: 0; opacity: 0; background: var(--room-ground); grid-template-rows: 1fr auto; padding-block: max(40px, calc((100dvh - 63vw) / 2)); }
+  .planter-portrait { position: relative; z-index: 2; min-height: 0; transform-origin: 0 0; }
+  .planter-portrait img { position: absolute; inset: 0; }
+  .planter-valley { position: absolute; inset: 0; z-index: 1; display: block; pointer-events: none; }
+  .planter-valley img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focal); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (scripting: enabled) and (max-width: 860px) {
+  /* The words follow just under the held screen. */
+  .planter { margin-bottom: 17rem; }
+  .planter-stage { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); padding-block: calc(var(--bar) + 20px) 0; }
+  .planter-portrait { margin-top: 28px; }
+  .planter-words { position: absolute; top: 100%; }
+  .planter-valley img { object-position: var(--focal-mobile); }
+}
+
+/* The lens (Lens.jsx). Each picture has its place in focus here; the scroll moves it from there. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (scripting: enabled) {
+  .rack { height: calc(100dvh + var(--screens) * 100vh); }
+  .rack-stage { position: sticky; top: 0; isolation: isolate; height: 100dvh; overflow: clip; --foot: 11dvh; }
+  .rack .work { position: absolute; inset: 0; display: block; width: auto; margin: 0; pointer-events: none; --w: min(52vw, 108dvh); --h: calc(var(--w) / 1.5); --left: var(--edge); }
+  .rack .work-farm { z-index: 4; --h: min(78dvh, 56vw); --w: calc(var(--h) / 1.5); }
+  .work-coffee { z-index: 3; }
+  .work-academy { z-index: 2; }
+  .rack .work-stay { z-index: 1; --w: min(59vw, 116dvh); }
+  .rack .rack-picture { position: absolute; left: var(--left); bottom: var(--foot); width: var(--w); height: var(--h); margin: 0; will-change: transform; }
+  .rack .rack-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .rack .rack-picture .rack-soft { display: block; inset: -18% -12%; width: 124%; height: 136%; object-fit: fill; opacity: 0; }
+  .rack .work-farm .rack-picture .rack-soft { inset: -12% -18%; width: 136%; height: 124%; }
+  .rack .work > .work-words { position: absolute; left: calc(var(--left) + var(--w) + 5vw); right: var(--edge); bottom: var(--foot); padding: 0; }
+  .rack .work[data-focus] .work-words { pointer-events: auto; }
+  /* The picture in focus opens its room; the dark around it does not. */
+  .rack .work-words .home-link::after { inset: auto auto 0 calc(-1 * (var(--w) + 5vw)); width: var(--w); height: var(--h); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (scripting: enabled) and (max-width: 860px) {
+  .rack-stage { --foot: 18.5rem; }
+  .rack .work { --w: min(92vw, 66dvh); --left: 0px; }
+  .rack .work-stay { --w: min(100vw, 66dvh); }
+  .rack .work-farm { --h: min(100dvh - 18.5rem - 72px, 102vw); --w: calc(var(--h) / 1.5); --left: 20px; }
+  .rack .work > .work-words { left: 20px; right: 20px; top: calc(100% - 17rem); bottom: auto; }
+  .rack .work-words .home-link::after { inset: auto auto calc(100% + 1.5rem) calc(var(--left) - 20px); }
+}

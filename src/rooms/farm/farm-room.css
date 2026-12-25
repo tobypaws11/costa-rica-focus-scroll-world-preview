@@ -1,0 +1,214 @@
+/*
+The Farm room: open sky and real photographs, with one drawing.
+*/
+.farm-room {
+  /* Type: fluid from 390px to 1440px, clamped outside that range. */
+  --type-title: clamp(3.5rem, 2.95rem + 5.333vw, 8.5rem);
+  --type-year: clamp(4.5rem, 3.76rem + 3.18vw, 8rem);
+  --type-section: clamp(2.25rem, 1.943rem + 2.286vw, 4.5rem);
+  --type-statement: clamp(1.75rem, 1.379rem + 1.524vw, 3rem);
+  --type-read: clamp(1.1875rem, 1.141rem + 0.19vw, 1.375rem);
+
+  /* Space */
+  --breath: clamp(96px, 11.5vw, 184px);
+}
+
+/* Shared type roles */
+.reserve > div:first-child p, .farm-land div p, .windbreak article p, .farm-practice p, .farm-details p, .farm-visit > div > p, .farm-hero-intro p {
+  font-family: var(--font-display);
+  font-size: var(--type-read);
+  line-height: 1.45;
+  letter-spacing: -0.004em;
+  text-wrap: pretty;
+}
+/* The site ships no Newsreader italic, so Latin names use the reader's own serif italic. */
+.room-main i[lang="la"] { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-style: italic; font-size: 0.95em; }
+
+
+/* 1. Hero. The first painted frame is the finished composition: no opacity, blur
+   or transform on the headline or the photograph, ever. */
+.farm-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 61fr) minmax(0, 39fr);
+  grid-template-rows: 1fr auto;
+  height: 100svh;
+  min-height: 620px;
+  max-height: 1180px;
+  padding-top: var(--bar);
+  overflow: hidden;
+}
+.farm-hero h1 { position: relative; z-index: 1; grid-area: 1 / 1; max-width: calc(4.65em + var(--edge)); padding: clamp(40px, 11svh, 116px) 0 0 var(--edge); }
+.farm-hero-photo { position: relative; z-index: 1; grid-area: 1 / 2 / 3 / 3; min-height: 0; }
+.farm-hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 22%; }
+.farm-hero-intro { position: relative; z-index: 1; grid-area: 2 / 1; max-width: 27em; padding: 0 24px clamp(32px, 6svh, 64px) var(--edge); }
+.farm-hero-intro span { display: block; margin-top: 14px; color: var(--room-soft); font-size: var(--type-fact); }
+
+.windfield, .windfield canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.windfield canvas { opacity: 0; }
+.windfield canvas[data-ready] { opacity: 1; }
+
+/* 2. The land. Each year beside a photograph of the same land today. */
+.farm-land { padding: var(--breath) 0; }
+.farm-land > h2 { padding-inline: var(--edge); }
+.farm-land article { display: grid; grid-template-columns: minmax(0, 1fr) 60vw; column-gap: 5vw; align-items: end; margin-top: clamp(48px, 5.5vw, 88px); padding-left: var(--edge); }
+.farm-land figure { grid-area: 1 / 2; }
+.farm-land img { display: block; width: 100%; height: auto; }
+.farm-land figcaption { margin-top: 12px; color: var(--room-soft); font-size: var(--type-fact); }
+.farm-land article > div { grid-area: 1 / 1; padding-bottom: calc(12px + 1.5em); }
+.farm-land div .farm-land-year { margin-bottom: 24px; font-size: var(--type-year); line-height: 0.8; letter-spacing: -0.05em; font-variant-numeric: lining-nums; }
+.farm-land h3 { margin-bottom: 14px; }
+.farm-land article:last-child { grid-template-columns: 60vw minmax(0, 1fr); margin-top: clamp(72px, 8vw, 128px); padding: 0 var(--edge) 0 0; }
+.farm-land article:last-child figure { grid-area: 1 / 1; }
+.farm-land article:last-child figcaption { padding-left: var(--edge); }
+.farm-land article:last-child > div { grid-area: 1 / 2; }
+
+/* 3. The windbreak: title, drawing and words on one screen. */
+.windbreak { --tree: #2f5a3a; margin-bottom: var(--clear); padding-block: clamp(56px, 6vw, 96px); }
+.windbreak header { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-inline: var(--edge); }
+.windbreak-year { flex: none; font-family: var(--font-display); font-size: var(--type-statement); line-height: 1; letter-spacing: -0.026em; font-variant-numeric: lining-nums tabular-nums; }
+.windbreak-scene { position: relative; height: clamp(280px, 42svh, 600px); margin-top: 20px; overflow: hidden; }
+/* Fifteen years on a hairline: sixteen marks, and one drop of ink to move. */
+.windbreak-scale { --grip: 44px; position: relative; margin: 6px max(0px, calc(var(--edge) - var(--grip) / 2)) 0; }
+.windbreak-scale > div { position: absolute; inset: 0 calc(var(--grip) / 2); display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.windbreak-scale > div::before { position: absolute; inset: 50% 0 auto; height: 1px; background: currentColor; opacity: 0.45; content: ""; }
+.windbreak-scale i { width: 1px; height: 7px; margin-inline: -0.5px; background: currentColor; opacity: 0.6; }
+.windbreak-scale i:nth-child(5n + 1) { height: 15px; }
+.windbreak-scale input { position: relative; display: block; width: 100%; height: var(--grip); margin: 0; background: none; appearance: none; cursor: ew-resize; touch-action: pan-y; }
+.windbreak-scale input::-webkit-slider-runnable-track { height: var(--grip); background: none; }
+.windbreak-scale input::-moz-range-track { height: var(--grip); background: none; }
+.windbreak-scale input::-webkit-slider-thumb { width: var(--grip); height: var(--grip); border: 0; border-radius: 50%; box-shadow: none; background: radial-gradient(circle, var(--room-ink) 7px, transparent 7.5px); appearance: none; }
+.windbreak-scale input::-moz-range-thumb { width: var(--grip); height: var(--grip); border: 0; background: radial-gradient(circle, var(--room-ink) 7px, transparent 7.5px); }
+.windbreak-scale input:focus-visible { outline: 0; }
+.windbreak-scale input:focus-visible::-webkit-slider-thumb { background: radial-gradient(circle, var(--room-ink) 7px, transparent 7.5px 11.5px, var(--room-ink) 12px 13.5px, transparent 14px); }
+.windbreak-scale input:focus-visible::-moz-range-thumb { background: radial-gradient(circle, var(--room-ink) 7px, transparent 7.5px 11.5px, var(--room-ink) 12px 13.5px, transparent 14px); }
+@media (scripting: none) { .windbreak-scale, .windbreak-note span { display: none; } }
+.windbreak-steps { display: grid; margin-top: clamp(14px, 1.4vw, 24px); grid-template-columns: 3fr 5fr 4.4fr; column-gap: clamp(24px, 4vw, 72px); padding-inline: var(--edge); }
+.windbreak-steps h3 { margin-bottom: 10px; }
+.windbreak-note { margin-top: 28px; padding-inline: var(--edge); color: var(--room-soft); font-size: var(--type-fact); }
+/* Crops stand only where the drawing is calm: in the lee of each row. */
+.windfield canvas { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.windbreak-crops p { pointer-events: none; position: absolute; bottom: calc(3% + 16px); left: calc(var(--row) * 100% + 26px); display: grid; font-family: var(--font-display); font-size: clamp(1.0625rem, 1.4vw, 1.5rem); line-height: 1.12; letter-spacing: -0.02em; transition: opacity 260ms ease-out; }
+.windbreak-scene[data-sheltered="false"] .windbreak-crops p { opacity: 0; }
+
+/* 4. The same shelter, from the air. No words and no shading on the photograph. */
+.farm-field > div { position: relative; height: min(56.25vw, 100svh); overflow: hidden; }
+.farm-field :is(img, video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.farm-field video { opacity: 0; }
+.farm-field video[data-playing] { opacity: 1; }
+.farm-field figcaption { padding: 16px var(--edge) 0; color: var(--room-soft); font-size: var(--type-fact); }
+
+/* 5. Practice. The page's lines are straight now. */
+.farm-practice { padding: var(--breath) var(--edge); }
+.farm-practice header, .farm-practice article, .farm-details header { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--column); }
+.farm-practice header { align-items: end; padding-bottom: clamp(56px, 7vw, 104px); }
+.farm-practice header h2 { grid-column: 1 / 7; }
+.farm-practice header p { grid-column: 8 / 13; }
+.farm-practice article { align-items: baseline; padding-block: clamp(26px, 3vw, 46px); border-top: 1px solid var(--room-rule); }
+.farm-practice article:last-child { border-bottom: 1px solid var(--room-rule); }
+.farm-practice h3 { grid-column: 1 / 7; font-size: var(--type-section); }
+.farm-practice article p { grid-column: 8 / 13; }
+
+/* 6. Four details at 3:2, four sizes, no two sharing an edge. */
+.farm-details { padding-bottom: var(--breath); }
+.farm-details header { align-items: end; padding: 0 var(--edge) clamp(56px, 7vw, 104px); }
+.farm-details header h2 { grid-column: 1 / 8; }
+.farm-details header p { grid-column: 8 / 13; }
+.farm-details figure { display: grid; align-items: end; column-gap: 2.6vw; }
+.farm-details figure + figure, .farm-flora { margin-top: clamp(88px, 11vw, 176px); }
+.farm-details img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.farm-details h3 { margin-bottom: 12px; }
+.farm-details figcaption span { display: block; margin-top: 16px; color: var(--room-soft); font-size: var(--type-fact); }
+.season figure:nth-of-type(1) { grid-template-columns: 74vw minmax(0, 1fr); padding-right: var(--edge); }
+.season figure:nth-of-type(2) { grid-template-columns: 46vw 24vw; justify-content: end; padding-right: var(--edge); }
+.season figure:nth-of-type(3) { grid-template-columns: 62vw minmax(0, 1fr); padding: 0 var(--edge); }
+.farm-details .farm-flora { grid-template-columns: 24vw 62vw; justify-content: end; }
+.farm-flora figcaption { grid-area: 1 / 1; }
+.farm-flora img { grid-area: 1 / 2; }
+
+/* 7. The visit, set like a station board. */
+.farm-visit { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--column); padding: 0 var(--edge) var(--breath); scroll-margin-top: var(--bar); }
+.farm-visit-tour { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; }
+.farm-visit-tour h2 { grid-column: 1 / 7; }
+.farm-visit-tour p { grid-column: 7 / 13; }
+.farm-visit > div > p { max-width: 34em; }
+.farm-times { grid-column: 1 / -1; margin-top: clamp(80px, 10vw, 150px); }
+.farm-times h3, .farm-times > p { font-family: var(--font-body); font-size: var(--type-fact); font-weight: 600; line-height: 1.5; letter-spacing: 0; }
+.farm-times > p { color: var(--room-soft); font-weight: 400; }
+.farm-times dl { margin-block: 18px; border-bottom: 1px solid var(--room-rule); font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+.farm-times dl > div { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--column); align-items: baseline; padding-block: clamp(18px, 1.9vw, 30px); border-top: 1px solid var(--room-rule); font-size: var(--type-statement); line-height: 1.08; letter-spacing: -0.026em; }
+.farm-times dt { grid-column: 1 / 7; }
+.farm-times dd { grid-column: 7 / 13; }
+.farm-times dt span { margin-left: 16px; font-family: var(--font-body); font-size: var(--type-fact); font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+.farm-times [data-today] { color: var(--room-accent); }
+
+/* 8. The letter */
+.reserve { display: grid; grid-template-columns: minmax(0, 27fr) minmax(0, 62fr); column-gap: clamp(24px, 4vw, 72px); padding: 0 var(--edge) var(--breath); scroll-margin-top: calc(var(--bar) + 40px); }
+.reserve > div:first-child p { max-width: 22em; margin-top: 20px; }
+.reserve .letter-sheet { min-height: 480px; }
+
+/* Phone: composed for 390 x 844. */
+@media (max-width: 860px) {
+  .farm-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: auto; min-height: 0; max-height: none; overflow: visible; }
+  .farm-hero h1 { grid-area: 1 / 1; max-width: calc(4.65em + 40px); padding: 28px 20px 30px; }
+  .farm-hero-photo { grid-area: 2 / 1; width: 78vw; height: max(300px, calc(100svh - var(--bar) - 58px - 3 * 0.9 * var(--type-title))); margin-left: auto; }
+  .farm-hero-photo img { object-position: 34% 10%; }
+  .farm-hero-intro { grid-area: 3 / 1; padding: 28px 20px 0; }
+
+  .farm-land article, .farm-land article:last-child { display: block; margin-top: 56px; padding: 0; }
+  .farm-land article:last-child { margin-top: 88px; }
+  .farm-land figcaption, .farm-land article:last-child figcaption { padding-inline: 20px; }
+  .farm-land article > div { padding: 32px 20px 0; }
+
+  .windbreak header { display: block; }
+  .windbreak-year { margin-top: 14px; }
+  .windbreak-scene { height: 40svh; min-height: 260px; margin-top: 8px; }
+  .windbreak-steps { display: block; }
+  .windbreak-steps article + article { margin-top: 28px; }
+  .windbreak-crops span:not(:last-child) { display: none; }
+  .windbreak-crops p { bottom: calc(3% + 12px); left: calc(var(--row-compact) * 100% + clamp(10px, 2.9vw, 24px)); }
+
+  .farm-field > div { height: auto; aspect-ratio: 4 / 5; }
+  .farm-field :is(img, video) { object-position: center; }
+
+  .farm-practice header, .farm-practice article, .farm-details header { display: block; }
+  .farm-practice :is(header, article) p, .farm-details header p { margin-top: 18px; }
+  .farm-practice article p { margin-top: 12px; }
+
+  .season figure:nth-of-type(n), .farm-details .farm-flora { display: block; padding: 0; }
+  .farm-details figcaption { padding: 18px 20px 0; }
+  .season figure:nth-of-type(2) { padding-left: 16vw; }
+  .season figure:nth-of-type(2) figcaption { padding-left: 0; }
+
+  .farm-visit, .farm-visit-tour { display: block; }
+  .farm-visit-tour p { margin-top: 24px; }
+  .farm-times dl > div { display: block; }
+  .farm-times dt span { display: block; margin: 6px 0 0; }
+  .farm-times dd { margin-top: 6px; font-size: var(--type-read); letter-spacing: -0.01em; }
+  .reserve { display: block; padding-inline: 0; }
+  .reserve > div:first-child { padding: 0 20px 28px; }
+  .reserve .letter-sheet { min-height: 0; margin: 0 10px; }
+}
+
+/* Reduced motion: the drawing is finished from the start (Windfield.jsx and getYear). */
+@media (prefers-reduced-motion: reduce) {
+  .farm-field video, .windbreak-note span { display: none; }
+}
+
+/* A year on the branch (Season.jsx). The three seasons lie on one another; the spot
+   they share is 46% across and 57% down the plate, and each opens from there. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (scripting: enabled) {
+  .season { height: calc(100dvh + var(--screens) * 100vh); }
+  .season-stage { position: sticky; top: 0; height: 100dvh; overflow: clip; --plate: min(66vw, 118dvh); --wide: var(--plate); --high: calc(var(--plate) / 1.5); --lead: 0px; }
+  .season figure:nth-of-type(n) { position: absolute; inset: 0; display: block; margin: 0; padding: 0; pointer-events: none; }
+  .season-window { position: absolute; left: 0; top: calc((100dvh - var(--high)) / 2); width: var(--wide); height: var(--high); overflow: hidden; }
+  .season-window[data-open="part"] { --at: calc(var(--open) * 118%); mask-image: radial-gradient(circle farthest-corner at var(--spot, 46%) 57%, #000 calc(var(--at) - 18%), transparent var(--at)); }
+  .season-plate { position: absolute; top: 0; left: var(--lead); width: var(--plate); height: var(--high); }
+  .farm-details .season-plate img { position: absolute; left: var(--x); top: var(--y); width: calc(var(--k) * 100%); max-width: none; height: calc(var(--k) * 100%); aspect-ratio: auto; }
+  .season figcaption { position: absolute; left: calc(var(--wide) + 3vw); right: var(--edge); bottom: calc((100dvh - var(--high)) / 2); max-width: 24rem; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (scripting: enabled) and (max-width: 860px) {
+  .season-stage { --high: min(100dvh - 20rem, 128vw); --plate: calc(var(--high) * 1.5); --wide: 100vw; --lead: calc(50vw - 0.46 * var(--plate)); --spot: 50%; }
+  .season-window { top: 64px; }
+  .season figure:nth-of-type(n) figcaption { left: 0; right: 0; bottom: auto; top: calc(64px + var(--high)); max-width: none; padding: 20px 20px 0; }
+}

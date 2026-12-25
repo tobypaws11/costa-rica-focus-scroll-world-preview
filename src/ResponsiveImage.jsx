@@ -1,3 +1,5 @@
+import { responsiveWidths } from "./responsive-manifest";
+
 const originalPrefix = "/assets/original/";
 
 function responsiveStem(src) {
@@ -7,6 +9,18 @@ function responsiveStem(src) {
   return dot > 0 ? filename.slice(0, dot) : filename;
 }
 
+// Only advertise widths that were actually encoded, so no srcset candidate 404s.
+export function responsiveSource(src, preferred = 1280) {
+  const stem = responsiveStem(src);
+  if (!stem) return { src, srcSet: undefined };
+  const widths = responsiveWidths[stem] ?? [640, 1280];
+  const fallback = [...widths].reverse().find((width) => width <= preferred) ?? widths[0];
+  return {
+    src: `/assets/responsive/${stem}-${fallback}.webp`,
+    srcSet: widths.map((width) => `/assets/responsive/${stem}-${width}.webp ${width}w`).join(", "),
+  };
+}
+
 export function ResponsiveImage({
   src,
   alt,
@@ -14,21 +28,16 @@ export function ResponsiveImage({
   loading = "lazy",
   decoding = "async",
   wide = false,
+  hero = false,
   ...props
 }) {
-  const stem = responsiveStem(src);
-
-  if (!stem) {
-    return <img src={src} alt={alt} loading={loading} decoding={decoding} {...props} />;
-  }
+  const source = responsiveSource(src, wide || hero ? 1920 : 1280);
 
   return (
     <img
-      src={`/assets/responsive/${stem}-${wide ? "1920" : "1280"}.webp`}
-      srcSet={wide
-        ? `/assets/responsive/${stem}-640.webp 640w, /assets/responsive/${stem}-1280.webp 1280w, /assets/responsive/${stem}-1920.webp 1920w`
-        : `/assets/responsive/${stem}-640.webp 640w, /assets/responsive/${stem}-1280.webp 1280w`}
-      sizes={sizes}
+      src={source.src}
+      srcSet={source.srcSet}
+      sizes={source.srcSet ? sizes : undefined}
       alt={alt}
       loading={loading}
       decoding={decoding}

@@ -1,0 +1,74 @@
+/* From seed to cup: a sideways walk through the farm's own photographs. */
+.journey {
+  --frame-h: min(54vh, 560px);
+  --journey-ink: #9c7317;
+  position: relative;
+  background: var(--surface-paper);
+  color: var(--surface-paper-ink);
+  border-top: 1px solid var(--rule-paper);
+}
+.journey-stage { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: clamp(22px, 3vh, 36px); padding: clamp(84px, 11vh, 128px) 0 clamp(26px, 4vh, 44px); }
+.journey-track { display: flex; align-items: center; gap: clamp(30px, 3.6vw, 64px); width: max-content; padding: 0 var(--gutter); }
+.journey-intro { flex: 0 0 auto; width: min(420px, 78vw); }
+.journey-intro h2 { max-width: 9ch; }
+.journey-intro > p { max-width: 34ch; margin: 24px 0 0; color: var(--surface-paper-muted); line-height: 1.65; }
+.journey-hint { display: inline-flex; align-items: center; gap: 10px; margin-top: 34px; color: var(--journey-ink); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.journey-hint svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: square; }
+.journey[data-inview="true"] .journey-hint svg { animation: journey-nudge 1.8s ease-in-out infinite; }
+@keyframes journey-nudge { 50% { translate: 6px 0; } }
+
+.journey-frames { display: flex; align-items: flex-start; gap: clamp(30px, 3.6vw, 64px); margin: 0; padding: 0; list-style: none; }
+.journey-frame { --focus: 1; flex: 0 0 auto; opacity: calc(0.42 + 0.58 * var(--focus)); }
+.journey-frame figure { margin: 0; }
+.journey-photo { position: relative; height: var(--frame-h); overflow: hidden; background: #cfd0c6; }
+.journey-frame.is-tall .journey-photo { width: calc(var(--frame-h) * 0.8); }
+.journey-frame.is-wide .journey-photo { width: calc(var(--frame-h) * 1.48); }
+.journey-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.1 - 0.1 * var(--focus))); }
+.journey-photo::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgb(255 255 255 / calc(0.45 * var(--focus))); pointer-events: none; }
+.journey-frame figcaption { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 6px; max-width: min(34ch, 100%); margin-top: 18px; }
+.journey-step { grid-row: 1 / span 2; padding-top: 6px; color: var(--journey-ink); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; font-variant-numeric: tabular-nums; }
+.journey-frame strong { font-family: var(--font-display); font-size: clamp(1.4rem, 1.9vw, 1.9rem); font-weight: 430; line-height: 1.05; letter-spacing: -0.02em; }
+.journey-caption { color: var(--surface-paper-muted); font-size: 0.92rem; line-height: 1.55; }
+.journey-frame.is-active figcaption > * { animation: rack-focus-soft 700ms var(--ease-focus) both; }
+.journey-frame.is-active .journey-caption { animation-delay: 90ms; }
+
+/* The thread: progress and a stop for every stage. */
+.journey-thread { position: relative; display: flex; justify-content: space-between; margin: 0 var(--gutter); }
+.journey-thread::before, .journey-thread::after { content: ""; position: absolute; top: 4px; left: 0; right: 0; height: 1px; }
+.journey-thread::before { background: var(--rule-paper); }
+.journey-thread::after { background: var(--journey-ink); transform: scaleX(var(--journey, 1)); transform-origin: left; }
+.journey-thread button { position: relative; min-width: 44px; min-height: 44px; padding: 18px 0 0; border: 0; background: none; color: var(--surface-paper-muted); cursor: pointer; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-align: left; text-transform: uppercase; transition: color 220ms ease-out; }
+.journey-thread button:last-child { text-align: right; }
+.journey-thread button::before { content: ""; position: absolute; top: 0; left: 0; width: 9px; height: 9px; border: 1px solid var(--journey-ink); background: var(--surface-paper); transform: rotate(45deg); transition: background-color 220ms ease-out, transform 320ms var(--ease-focus); }
+.journey-thread button:last-child::before { left: auto; right: 0; }
+.journey-thread button.is-past::before { background: var(--journey-ink); }
+.journey-thread button.is-active { color: var(--surface-paper-ink); }
+.journey-thread button.is-active::before { background: var(--journey-ink); transform: rotate(45deg) scale(1.35); }
+.journey-thread button:hover { color: var(--surface-paper-ink); }
+.journey-thread button:focus-visible { outline: 2px solid var(--journey-ink); outline-offset: 4px; }
+
+/* Pinned: vertical scroll drives the strip sideways. */
+.journey[data-enhanced="true"] .journey-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; overflow: clip; align-content: center; }
+.journey[data-enhanced="true"] .journey-track { will-change: transform; }
+
+/* Without motion: an ordinary horizontal scroller with snap points. */
+.journey:not([data-enhanced="true"]) .journey-track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 18px; scrollbar-width: thin; }
+.journey:not([data-enhanced="true"]) .journey-frame { scroll-snap-align: center; }
+.journey:not([data-enhanced="true"]) .journey-thread::after { display: none; }
+
+@media (max-width: 860px) {
+  .journey { --frame-h: 46svh; }
+  .journey-stage { padding: 84px 0 22px; }
+  .journey[data-enhanced="true"] .journey-stage { height: 100svh; }
+  .journey-track, .journey-frames { gap: 22px; }
+  .journey-track { padding: 0 20px; }
+  .journey-frame.is-wide .journey-photo { width: min(calc(var(--frame-h) * 1.48), 86vw); }
+  .journey-frame strong { font-size: 1.3rem; }
+  .journey-caption { font-size: 0.86rem; }
+  .journey-thread { margin: 0 20px; }
+  .journey-thread button { min-width: 24px; font-size: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-hint svg, .journey-frame.is-active figcaption > * { animation: none !important; }
+}
