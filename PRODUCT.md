@@ -47,7 +47,7 @@ Visitors often evaluate the experience on travel-planning devices, including pho
 - Academy offerings: https://montanoa.com/academy/
 - Lodging content: https://montanoa.com/vacation-rentals/
 - Opening frame: `public/assets/montanoa-coffee-hands-start-16x9.png`
-- Farm destination frame: `public/assets/montanoa-farm-end.png`
+- Farm destination frame: `public/assets/montanoa-farm-end.png` (archived, no longer published)
 - No testimonials, prices, availability, booking engine, or performance claims are provided; future work must not fabricate them.
 
 ## Product Principles

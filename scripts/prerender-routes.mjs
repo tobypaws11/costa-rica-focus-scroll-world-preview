@@ -61,6 +61,11 @@ const routeHeroSizes = {
   "/stay": "(max-width: 860px) 120vw, 62vw",
 };
 
+// On a slow phone the browser starts the pictures below the first screen at once, and
+// they share the line with the main one. This holds them, at their own shape, until the
+// main picture has arrived. Without script nothing is held.
+const heroFirst = `<script>(()=>{const held=[];let hero=0;const free=()=>{watch.disconnect();for(const[image,src,srcset]of held.splice(0)){if(srcset)image.srcset=srcset;image.src=src}};const watch=new MutationObserver(records=>{for(const{addedNodes}of records)for(const image of addedNodes){if(image.tagName!=="IMG")continue;if(!hero&&image.getAttribute("fetchpriority")==="high"){hero=1;if(image.complete)return free();image.addEventListener("load",free,{once:true});image.addEventListener("error",free,{once:true})}else if(hero&&image.loading==="lazy"&&image.parentNode.tagName!=="PICTURE"){held.push([image,image.getAttribute("src"),image.getAttribute("srcset")]);image.removeAttribute("srcset");image.src="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+image.getAttribute("width")+'" height="'+image.getAttribute("height")+'"/>')}}});watch.observe(document,{childList:true,subtree:true});setTimeout(free,6000)})()</script>`;
+
 function escapeAttribute(value) {
   return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
@@ -77,7 +82,7 @@ function renderRoute(pathname, seo) {
   const heroStem = routeHeroStems[pathname];
   if (heroStem) {
     const responsivePreload = `<link rel="preload" as="image" href="/assets/responsive/${heroStem}-1280.webp" imagesrcset="${responsiveWidths[heroStem].map((width) => `/assets/responsive/${heroStem}-${width}.webp ${width}w`).join(", ")}" imagesizes="${routeHeroSizes[pathname] ?? "(max-width: 860px) 55vw, 100vw"}" type="image/webp" fetchpriority="high" />`;
-    html = html.replace("</head>", `${responsivePreload}\n  </head>`);
+    html = html.replace("</head>", `${responsivePreload}\n    ${heroFirst}\n  </head>`);
   }
   if (pathname !== "/") {
     // Home's film posters are only for home. A room whose first screen is type loads no picture.
