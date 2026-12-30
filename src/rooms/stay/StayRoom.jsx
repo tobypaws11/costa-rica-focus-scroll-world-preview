@@ -94,9 +94,8 @@ export default function StayRoom({ pathname }) {
           <h2 id="outside-title">Monteverde is a unique destination.</h2>
           <p>The community has been internationally known for conservation since Quaker families settled in the area during the 1950s.</p>
           <ul>
-            <li>2.5% of the world’s biodiversity is found in the Monteverde area.</li>
-            <li>10% of its flora is endemic and found nowhere else.</li>
-            <li>50% of Costa Rica’s flora and fauna can be found around Monteverde.</li>
+            <li>Monteverde’s reserves provide habitat for more than half of the species found in Costa Rica.</li>
+            <li>About 10% of the reserve’s plants grow only in the Tilarán mountains.</li>
           </ul>
         </div>
       </section>
