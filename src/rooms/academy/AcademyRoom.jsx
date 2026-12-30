@@ -40,7 +40,7 @@ function Workshops({ onOpen, raised, children }) {
               key={name}
               name={name}
               note={note}
-              message={`Hello Montanoa! I'm interested in the workshop “${name}”. Which dates are coming up?`}
+              message={`Hello Montanoa! I'm interested in the workshop “${name}”. Which dates are coming up, and what is the price?`}
               data-active={(laid >= 0 && image === prints[laid].src) || undefined}
             />
           ))}
@@ -54,7 +54,7 @@ function Workshops({ onOpen, raised, children }) {
 export default function AcademyRoom({ pathname }) {
   const [open, setOpen] = useState(null);
   const trigger = useRef(null);
-  const letter = useLetter({ tour: "", lunch: false, academy: "workshop" });
+  const letter = useLetter("academy", { tour: "", lunch: false, academy: "workshop" });
   const step = useCallback((by) => setOpen((now) => (now === null ? now : (now + by + photographs.length) % photographs.length)), []);
   const close = useCallback(() => { setOpen(null); trigger.current?.focus({ preventScroll: true }); }, []);
 
@@ -100,7 +100,7 @@ export default function AcademyRoom({ pathname }) {
         </div>
         <ol className="courses-list">
           {courses.map(({ name, image, alt }) => (
-            <Row key={name} name={name} message={`Hello Montanoa! I'd like the upcoming dates for the ICAFE-certified course “${name} — 20 hours”.`}>
+            <Row key={name} name={name} message={`Hello Montanoa! I'd like the upcoming dates and the price for the ICAFE-certified course “${name} — 20 hours”.`}>
               <ResponsiveImage className="row-photo" src={image} alt={alt} width="1500" height="1000" sizes="(max-width: 860px) 100vw, 27vw" />
             </Row>
           ))}
@@ -121,7 +121,7 @@ export default function AcademyRoom({ pathname }) {
           <h2 id="online-title">{unbroken("Online, one-hour sessions.")}</h2>
           <p>Continue learning wherever you make coffee.</p>
         </div>
-        <ul>{online.map((name) => <Row key={name} name={name} message={`Hello Montanoa! I'm interested in the online session “${name}”. Which times are possible?`} />)}</ul>
+        <ul>{online.map((name) => <Row key={name} name={name} message={`Hello Montanoa! I'm interested in the online session “${name}”. Which times are possible, and what is the price?`} />)}</ul>
       </section>
 
       <section className="enquire" id="enquire" aria-labelledby="enquire-title">

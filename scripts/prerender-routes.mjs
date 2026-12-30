@@ -14,10 +14,14 @@ const styledShell = stylesheet
   )
   : rawShell;
 const clientModule = styledShell.match(/<script type="module" crossorigin src="([^"]+)"><\/script>/);
+// Layouts that a script brings to life are written under (scripting: enabled). If the
+// script cannot be fetched they would stay half drawn, so the page is given the layout
+// it has for a browser without script.
+const plainPage = `window.plainPage=()=>{for(const sheet of document.styleSheets)for(const{media}of sheet.cssRules)if(media)media.mediaText=media.mediaText.replace(/\\(scripting: ?enabled\\)/g,"(max-width: 0px)").replace(/\\(scripting: ?none\\)/g,"(min-width: 0px)");for(const phrase of document.querySelectorAll(".letter-phrase"))for(const name of["role","tabindex","aria-label","aria-haspopup","aria-expanded"])phrase.removeAttribute(name)};`;
 const shell = clientModule
   ? styledShell.replace(
     clientModule[0],
-    `<script>window.addEventListener("load",()=>{const start=()=>import("${clientModule[1]}");"requestIdleCallback"in window?requestIdleCallback(start,{timeout:800}):setTimeout(start,0)},{once:true})</script>`,
+    `<script>${plainPage}window.addEventListener("load",()=>{const start=()=>import("${clientModule[1]}").catch(plainPage);"requestIdleCallback"in window?requestIdleCallback(start,{timeout:800}):setTimeout(start,0)},{once:true})</script>`,
   )
   : styledShell;
 const vite = await createServer({

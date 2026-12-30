@@ -150,8 +150,9 @@ html .print:has(> img[data-lifted]):is(button, :focus-visible) { outline: none; 
   .workshops { display: flex; flex-direction: column; align-items: stretch; }
   .workshops-words { display: contents; }
   .workshops-head { order: 1; padding-bottom: 28px; }
-  .prints-run { order: 2; }
-  .workshops ol { order: 3; margin-top: 40px; }
+  /* The list first: it is what the link at the top of the page promises. */
+  .workshops ol { order: 2; }
+  .prints-run { order: 3; margin-top: 40px; }
   .workshops li::before { display: none; }
   .prints-table { --w: min(76vw, 62svh); --h: calc(var(--w) / 1.5 + 50px); }
   .print { padding: 8px 8px 0; font-size: 1rem; }

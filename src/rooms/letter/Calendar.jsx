@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { MONTHS, addDays, dateProblem, longDate, weekdayOf } from "../../dates";
+import { MONTHS, addDays, longDate, weekdayOf } from "../../dates";
 
 const pad = (n) => String(n).padStart(2, "0");
 const monthOf = (iso) => iso.slice(0, 7);
@@ -18,11 +18,11 @@ const steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
 /*
 Our own calendar rather than <input type="date">: iOS sizes and formats that field
 itself, and lets a visitor type a day that `min` forbids. Here a day that has
-passed simply cannot be chosen.
+passed simply cannot be chosen. `first` is the earliest day that can.
 */
-export function Calendar({ value, today, onChange }) {
+export function Calendar({ value, today, first = today, onChange }) {
   const latest = addDays(today, 730);
-  const [cursor, setCursor] = useState(value || today);
+  const [cursor, setCursor] = useState(value || first);
   const gridRef = useRef(null);
   const moved = useRef(false);
   const month = monthOf(cursor);
@@ -33,7 +33,7 @@ export function Calendar({ value, today, onChange }) {
 
   const go = (iso, focus) => {
     moved.current = focus;
-    setCursor(iso < today ? today : iso > latest ? latest : iso);
+    setCursor(iso < first ? first : iso > latest ? latest : iso);
   };
 
   useEffect(() => {
@@ -56,7 +56,7 @@ export function Calendar({ value, today, onChange }) {
   return (
     <div className="calendar">
       <div className="calendar-head">
-        <button type="button" onClick={() => go(shiftMonth(cursor, -1))} disabled={month <= monthOf(today)} aria-label="Previous month">
+        <button type="button" onClick={() => go(shiftMonth(cursor, -1))} disabled={month <= monthOf(first)} aria-label="Previous month">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
         <p aria-live="polite">{MONTHS[+month.slice(5) - 1]} {month.slice(0, 4)}</p>
@@ -77,7 +77,7 @@ export function Calendar({ value, today, onChange }) {
                     <button
                       type="button"
                       tabIndex={iso === cursor ? 0 : -1}
-                      disabled={Boolean(dateProblem(iso, today))}
+                      disabled={iso < first || iso > latest}
                       aria-label={longDate(iso)}
                       aria-current={iso === today ? "date" : undefined}
                       onClick={() => { setCursor(iso); onChange(iso); }}

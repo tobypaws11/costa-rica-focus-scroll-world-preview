@@ -12,6 +12,13 @@ export function farmToday(now = new Date()) {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
+// The time on the farm as "HH:MM", which compares in order too.
+export function farmTime(now = new Date()) {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "America/Costa_Rica", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).format(now);
+}
+
 export function addDays(iso, days) {
   const date = utc(iso);
   date.setUTCDate(date.getUTCDate() + days);

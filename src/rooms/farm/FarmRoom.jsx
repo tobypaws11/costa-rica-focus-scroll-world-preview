@@ -209,7 +209,7 @@ function Timetable() {
 }
 
 export default function FarmRoom({ pathname }) {
-  const letter = useLetter();
+  const letter = useLetter("farm");
 
   return (
     <Room name="farm" pathname={pathname}>

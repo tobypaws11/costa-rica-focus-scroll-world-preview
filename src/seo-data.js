@@ -121,7 +121,7 @@ export function siteStructuredData() {
         image: socialImage,
         email: "coffee@montanoa.com",
         telephone: "+50683182105",
-        sameAs: ["https://www.facebook.com/montanoacr", "https://www.instagram.com/kafficr"],
+        sameAs: ["https://www.facebook.com/montanoacr"],
         address: {
           "@type": "PostalAddress",
           addressLocality: "San Luis",

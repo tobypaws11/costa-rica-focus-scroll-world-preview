@@ -180,6 +180,13 @@ html:not([data-arrived]) :is(img[data-hero], img[data-lit]) { animation: expose 
 .action-secondary { border: 1px solid rgb(255 255 255 / 0.48); }
 .action-secondary:hover { border-color: var(--ink); }
 
+/* Without script there is no film to scroll through, only its first picture. */
+@media (scripting: none) {
+  section.cinematic { height: auto; }
+  .stage { position: relative; }
+  .scroll-cue { display: none; }
+}
+
 /* The opening film. `--film` is the second on screen, so every word is tied to a frame. */
 .scene-grade { opacity: clamp(0, calc((2.6 - var(--film)) / 1.6), 1); }
 .chapter-copy .chapter-context { margin-top: 30px; }

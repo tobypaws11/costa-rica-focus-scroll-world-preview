@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { Calendar } from "./Calendar";
-import { MAX_GUESTS, MAX_NIGHTS, sessions, tourCaution, tours } from "./words";
+import { addDays } from "../../dates";
+import { MAX_GUESTS, MAX_NIGHTS, sessions, tourCaution, tours, toursLeft } from "./words";
 
 const titles = {
   guests: "How many of you?",
@@ -30,9 +31,9 @@ function Choice({ name, options, value, onChange }) {
   return (
     <div className="editor-choice" role="radiogroup" aria-label={titles[name]}>
       {options.map((option) => (
-        <label key={option.id}>
-          <input type="radio" name={name} checked={value === option.id} onChange={() => onChange(option.id)} />
-          <span>{option.label}</span>
+        <label key={option.id} data-off={option.off ? "" : undefined}>
+          <input type="radio" name={name} disabled={option.off} checked={value === option.id} onChange={() => onChange(option.id)} />
+          <span>{option.label}{option.off ? <small>Already started today</small> : null}</span>
         </label>
       ))}
     </div>
@@ -44,7 +45,7 @@ One dialog edits every phrase. The browser's own modal dialog holds the focus an
 answers Escape. On a phone it is a sheet at the bottom of the screen; on a larger
 screen it opens under the phrase that was pressed.
 */
-export function Editor({ field, anchor, draft, today, onChange, onClose }) {
+export function Editor({ field, anchor, draft, today, time, onChange, onClose }) {
   const ref = useRef(null);
   const set = (value) => onChange({ [field]: value });
 
@@ -97,6 +98,8 @@ export function Editor({ field, anchor, draft, today, onChange, onClose }) {
 
   const remove = { tour: "", lunch: false, academy: "", nights: 0 };
   const caution = tourCaution(draft.date, draft.tour);
+  const left = toursLeft(time);
+  const finished = Boolean(draft.tour) && !left.length;
 
   return (
     <dialog
@@ -122,12 +125,12 @@ export function Editor({ field, anchor, draft, today, onChange, onClose }) {
         ) : null}
 
         {field === "date" ? (
-          <Calendar value={draft.date} today={today} onChange={(iso) => { set(iso); shut(); }} />
+          <Calendar value={draft.date} today={today} first={finished ? addDays(today, 1) : today} onChange={(iso) => { set(iso); shut(); }} />
         ) : null}
 
         {field === "tour" ? (
           <>
-            <Choice name="tour" options={tours} value={draft.tour} onChange={set} />
+            <Choice name="tour" options={tours.map((tour) => ({ ...tour, off: draft.date === today && !left.includes(tour) }))} value={draft.tour} onChange={set} />
             <p className="editor-note" role="status">{caution ? `${caution} tours are by prior request. Your letter says so.` : ""}</p>
           </>
         ) : null}
@@ -142,7 +145,7 @@ export function Editor({ field, anchor, draft, today, onChange, onClose }) {
 
         <div className="editor-actions">
           {field in remove ? <button type="button" onClick={() => { set(remove[field]); shut(); }}>Leave it out</button> : null}
-          {field === "date" ? <p className="editor-note">Tours run Monday to Friday and Saturday morning. Other times are by prior request.</p> : null}
+          {field === "date" ? <p className="editor-note">Tours run Monday to Friday and Saturday morning. Other times are by prior request.{finished ? " Today’s have already started." : ""}</p> : null}
           <button type="submit" className="editor-done">Done</button>
         </div>
       </form>

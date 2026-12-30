@@ -11,6 +11,9 @@ const compact = "(max-width: 860px)";
 const EACH = 0.85; // screens of scrolling from one picture to the next
 const REST = 0.22; // the part of it where nothing moves, so the words can be read
 const END = 0.25; // the last picture rests before the page moves on
+// How far the focus may be from a picture before its words are gone: once it has left,
+// and while it is coming. Measured: any further and they lie on a passing photograph.
+const spoken = { wide: { left: 0.45, coming: 0.32 }, compact: { left: 0.3, coming: 0.28 } };
 const glide = 90; // ms: a mouse wheel moves in steps, a lens does not
 const clamp = (value) => Math.min(1, Math.max(0, value));
 const smooth = (value) => { const v = clamp(value); return v * v * (3 - 2 * v); };
@@ -90,6 +93,7 @@ export function Lens({ works }) {
       const part = clamp((place - from - REST / 2) / (1 - REST));
       const camera = from + smooth((part - 0.08) / 0.92);
       const focus = from + smooth(part / 0.8); // the focus is pulled a little ahead of the camera
+      const span = spoken[small.matches ? "compact" : "wide"];
       items.forEach(({ work, picture, prints, words }, index) => {
         const away = index - camera;
         const gone = away <= -1 || away >= 3;
@@ -107,8 +111,10 @@ export function Lens({ works }) {
           });
         }
         const said = from + part;
-        words.style.opacity = String(index <= said ? 1 - smooth((said - index) / 0.26) : smooth((said - index + 0.26) / 0.26));
-        if (Math.round(said) === index) work.dataset.focus = "";
+        const heard = 1 - smooth(said >= index ? (said - index) / span.left : (index - said) / span.coming);
+        words.style.opacity = String(heard);
+        // Words that cannot be read cannot be pressed.
+        if (heard > 0.5) work.dataset.focus = "";
         else delete work.dataset.focus;
       });
       if (part > 0 && part < 1) leave ??= takeStage("signature");

@@ -34,7 +34,7 @@ function PracticalTimes() {
 }
 
 export default function VisitRoom({ pathname }) {
-  const { letter, today, change } = useLetter();
+  const { letter, today, time, change } = useLetter("visit");
   const sheetRef = useRef(null);
   const day = letter.date || today;
   const sunset = day ? sunsetAt(day) : null;
@@ -56,7 +56,7 @@ export default function VisitRoom({ pathname }) {
       <section className="letter" id="letter" aria-labelledby="visit-title">
         <h1 id="visit-title" tabIndex={-1}>Plan your way into Montanoa.</h1>
 
-        <LetterSheet letter={letter} today={today} change={change} sheetRef={sheetRef} />
+        <LetterSheet letter={letter} today={today} time={time} change={change} sheetRef={sheetRef} />
         <MarginNote date={letter.date} today={today} />
 
         <ol className="letter-day" aria-label="Your visit in order">

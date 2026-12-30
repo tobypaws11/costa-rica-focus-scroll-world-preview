@@ -69,7 +69,8 @@ function useHeaderState(headerRef, open) {
       const leaving = until?.hasAttribute("data-header-yield")
         && until.getBoundingClientRect().bottom < window.innerHeight - 40;
 
-      if ((!solid && !leaving) || openRef.current) hidden = false;
+      // Nor does it leave while a keyboard is on one of its links.
+      if ((!solid && !leaving) || openRef.current || header.querySelector(":focus-visible")) hidden = false;
       else if (delta > 6 && (leaving || y > threshold + 140)) hidden = true;
       else if (delta < -6) hidden = false;
 
@@ -82,10 +83,12 @@ function useHeaderState(headerRef, open) {
     };
 
     update();
+    header.addEventListener("focusin", schedule);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
       cancelAnimationFrame(frame);
+      header.removeEventListener("focusin", schedule);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
@@ -112,9 +115,28 @@ export function SiteHeader({ overlay = false, pathname = "/" }) {
         toggleRef.current?.focus();
       }
     };
+    // The page under the open menu is out of reach until it closes.
+    const covered = [...document.querySelectorAll("main, footer, .skip-link")];
+    covered.forEach((part) => { part.inert = true; });
+    // A turned tablet or a widened window has no menu to close.
+    const wide = window.matchMedia("(min-width: 861px)");
+    const widen = () => { if (wide.matches) setOpen(false); };
     window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
+    wide.addEventListener("change", widen);
+    return () => {
+      covered.forEach((part) => { part.inert = false; });
+      window.removeEventListener("keydown", close);
+      wide.removeEventListener("change", widen);
+    };
   }, [open]);
+
+  // A link to the page already open changes nothing the menu could notice.
+  const stay = (event) => {
+    const link = event.target.closest("a");
+    if (!open || !link || link.origin !== window.location.origin || link.pathname !== window.location.pathname) return;
+    setOpen(false);
+    toggleRef.current?.focus({ preventScroll: true });
+  };
 
   return (
     <>
@@ -124,6 +146,7 @@ export function SiteHeader({ overlay = false, pathname = "/" }) {
       className={`site-header ${overlay ? "is-overlay" : "is-page"}${open ? " is-menu-open" : ""}`}
       data-solid="false"
       data-hidden="false"
+      onClick={stay}
     >
       <Wordmark />
       <nav className="desktop-nav" aria-label="Primary navigation">

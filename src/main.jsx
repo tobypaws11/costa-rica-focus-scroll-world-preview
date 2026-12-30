@@ -28,5 +28,5 @@ function start() {
 }
 
 // If a room's script cannot be fetched, the prerendered page stays as it is:
-// complete, readable, and with ordinary links.
-loadRoom(currentRoute).then(start, () => {});
+// complete, readable, and with ordinary links. `plainPage` is in prerender-routes.mjs.
+loadRoom(currentRoute).then(start, () => { window.plainPage?.(); });

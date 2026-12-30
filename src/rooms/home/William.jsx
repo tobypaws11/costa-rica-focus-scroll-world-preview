@@ -119,7 +119,7 @@ export function William() {
       <div className="planter-stage" ref={stageRef}>
         <h2 id="planter-title">A family farm grown from wind, patience and a promise to the land.</h2>
         <div className="planter-words">
-          <p><strong>William Leitón</strong> planted windbreak trees across a cattle field that had almost none, the shelter that made room for coffee.</p>
+          <p><strong>William Leitón</strong> planted windbreak trees across a cattle field that had almost none. Their shelter made room for coffee.</p>
           <Link className="home-link" to="/about">Meet the family <ArrowUpRight /></Link>
         </div>
         {/* The film's own last frame. */}

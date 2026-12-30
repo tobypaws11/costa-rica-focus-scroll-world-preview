@@ -29,7 +29,7 @@ function Hour({ of }) {
 export default function StayRoom({ pathname }) {
   const [open, setOpen] = useState(null);
   const trigger = useRef(null);
-  const letter = useLetter({ tour: "", lunch: false, nights: 2 });
+  const letter = useLetter("stay", { tour: "", lunch: false, nights: 2 });
 
   const show = (id, button) => { trigger.current = button; setOpen(order.indexOf(id)); };
   const step = useCallback((by) => setOpen((now) => (now === null ? now : (now + by + order.length) % order.length)), []);
@@ -95,7 +95,7 @@ export default function StayRoom({ pathname }) {
           <p>The community has been internationally known for conservation since Quaker families settled in the area during the 1950s.</p>
           <ul>
             <li>Monteverde’s reserves provide habitat for more than half of the species found in Costa Rica.</li>
-            <li>About 10% of the reserve’s plants grow only in the Tilarán mountains.</li>
+            <li>About 10% of Monteverde’s plants grow only in the Tilarán mountains.</li>
           </ul>
         </div>
       </section>

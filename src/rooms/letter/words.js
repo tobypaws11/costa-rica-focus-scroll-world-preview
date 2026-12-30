@@ -1,4 +1,4 @@
-import { addDays, longDate, weekdayOf } from "../../dates";
+import { addDays, dateProblem, longDate, weekdayOf } from "../../dates";
 
 /*
 The letter, as data. `writeLetter` returns the sentence in parts; the sheet sets
@@ -19,6 +19,19 @@ export const sessions = [
   { id: "workshop", label: "A two-hour workshop", phrase: "take a two-hour Academy workshop" },
   { id: "course", label: "An ICAFE-certified course, 20 hours", phrase: "take an ICAFE-certified Academy course" },
 ];
+
+// Tours that have not started yet today. `time` is the farm's own, as "HH:MM".
+export const toursLeft = (time) => tours.filter(({ id }) => id > time);
+
+// A letter never asks for a moment that has passed. Today's tour moves to the next one
+// still to come; when there is none, the day leaves the letter by itself.
+export function stillAhead(draft, { today, time }) {
+  if (!today) return draft;
+  if (dateProblem(draft.date, today)) return { ...draft, date: "" };
+  if (draft.date !== today || !draft.tour || draft.tour > time) return draft;
+  const [next] = toursLeft(time);
+  return next ? { ...draft, tour: next.id } : { ...draft, date: "" };
+}
 
 const nightsText = (n) => `${n} ${n === 1 ? "night" : "nights"}`;
 
@@ -56,7 +69,9 @@ export function writeLetter(draft) {
 
   const caution = tourCaution(date, tour);
   if (caution) parts.push({ text: `${alone ? "I" : "We"} know ${caution} tours depend on you. ` });
-  parts.push({ text: nights ? "Could you confirm availability and the guest house rate?" : "Could you confirm availability?" });
+  const only = wishes.length === 1;
+  const cost = !wishes.length ? "" : nights && only ? " and the guest house rate" : only ? " and the price" : " and the total price";
+  parts.push({ text: `Could you confirm availability${cost}?` });
   if (name.trim()) parts.push({ text: "\n\n— " }, { field: "name", text: name.trim() });
   return parts;
 }

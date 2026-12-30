@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight } from "../../SiteChrome";
-import { dateProblem, farmToday } from "../../dates";
+import { farmTime, farmToday } from "../../dates";
 import { whatsappLink } from "../../lens";
 import { Editor } from "./Editor";
 import { useInk } from "./ink";
-import { firstDraft, plainText, subjectOf, unbroken, writeLetter } from "./words";
+import { firstDraft, plainText, stillAhead, subjectOf, unbroken, writeLetter } from "./words";
 import "./letter.css";
 
 const additions = [
@@ -14,22 +14,38 @@ const additions = [
   { field: "nights", label: "Guest house", value: 1 },
 ];
 
-// The letter's state. A page may start it differently and read or change it too.
-export function useLetter(start) {
-  const [draft, setDraft] = useState(() => ({ ...firstDraft, ...start }));
-  const [today, setToday] = useState("");
+// Kept while the visitor moves between pages, and gone when the site is closed. Who is
+// coming and when is the same in every letter; what each page asks for is its own.
+const kept = new Map();
+let visitors = {};
 
-  // Read again when the visitor comes back, in case midnight has passed on the farm.
+// The letter's state. A page may start it differently and read or change it too.
+export function useLetter(page, start) {
+  const [draft, setDraft] = useState(() => ({ ...firstDraft, ...start, ...kept.get(page), ...visitors }));
+  const [now, setNow] = useState({ today: "", time: "" });
+
+  // Read again as the farm's day goes on, and when the visitor comes back to the page.
   useEffect(() => {
-    const read = () => setToday(farmToday());
+    const read = () => setNow((was) => {
+      const today = farmToday();
+      const time = farmTime();
+      return was.today === today && was.time === time ? was : { today, time };
+    });
     read();
+    const timer = window.setInterval(read, 20000);
     document.addEventListener("visibilitychange", read);
-    return () => document.removeEventListener("visibilitychange", read);
+    return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", read); };
   }, []);
 
-  // A day that has slipped into the past leaves the letter by itself.
-  const letter = dateProblem(draft.date, today) ? { ...draft, date: "" } : draft;
-  return { letter, today, change: (patch) => setDraft({ ...letter, ...patch }) };
+  const letter = stillAhead(draft, now);
+  const change = (patch) => {
+    const next = stillAhead({ ...letter, ...patch }, now);
+    const { guests, date, name, ...wishes } = next;
+    visitors = { guests, date, name };
+    kept.set(page, wishes);
+    setDraft(next);
+  };
+  return { letter, today: now.today, time: now.time, change };
 }
 
 // Inline text that can be pressed. A real <button> cannot wrap across lines, and
@@ -76,7 +92,7 @@ function phraseNear(text, x, y) {
 
 const Plus = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>;
 
-export function LetterSheet({ letter, today, change, sheetRef }) {
+export function LetterSheet({ letter, today, time, change, sheetRef }) {
   const [editing, setEditing] = useState(null);
   const [said, setSaid] = useState("");
   const ownRef = useRef(null);
@@ -151,7 +167,7 @@ export function LetterSheet({ letter, today, change, sheetRef }) {
         </div>
         <p className="visually-hidden" role="status">{said}</p>
       </div>
-      {editing ? <Editor field={editing.field} anchor={editing.anchor} draft={letter} today={today} onChange={change} onClose={close} /> : null}
+      {editing ? <Editor field={editing.field} anchor={editing.anchor} draft={letter} today={today} time={time} onChange={change} onClose={close} /> : null}
     </>
   );
 }
