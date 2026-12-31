@@ -13,12 +13,10 @@ export const courses = [
 
 // A workshop without a picture is waiting for a real one from the family.
 export const workshops = [
-  { name: "Using the SCA cupping form", image: "/assets/original/academy-0387.jpeg", alt: "Roasted beans in a scalloped white tray beside a printed coffee scoring form" },
-  { name: "Tasting different drying processes and origins", image: "/assets/original/academy-0448.jpeg", alt: "Wilfredy Leitón tasting from a small black cup, a clipboard under one arm" },
-  { name: "Cold brewed coffee" },
-  { name: "How to pour over and its variables", image: "/assets/original/academy-pour-over.jpg", alt: "Hot water poured from a black kettle over coffee in a paper filter" },
+  { name: "Coffee tasting protocol", note: "Taste different origins and processes", image: "/assets/original/academy-0448.jpeg", alt: "Wilfredy Leitón tasting from a small black cup, a clipboard under one arm" },
+  { name: "Pour over brewing techniques", image: "/assets/original/academy-pour-over.jpg", alt: "Hot water poured from a black kettle over coffee in a paper filter" },
   { name: "Calibrating espresso", image: "/assets/original/academy-0706.jpeg", alt: "Two streams of espresso falling into small dark cups" },
-  { name: "Milk foaming and latte art", image: "/assets/original/academy-0765.jpeg", alt: "Steamed milk poured into a red cup to draw a pattern" },
+  { name: "Milk steaming and latte art", image: "/assets/original/academy-0765.jpeg", alt: "Steamed milk poured into a red cup to draw a pattern" },
   { name: "Coffee roasting", note: "Roast your own beans" },
 ];
 

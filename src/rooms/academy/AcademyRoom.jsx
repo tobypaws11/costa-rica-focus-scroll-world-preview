@@ -79,7 +79,7 @@ export default function AcademyRoom({ pathname }) {
         <ResponsiveImage src="/assets/original/academy-0337.jpeg" alt="Wilfredy Leitón teaching a coffee tasting session at Montanoa Academy" width="2048" height="1365" sizes="(max-width: 860px) 125vw, 72vw" loading="eager" fetchPriority="high" data-hero="" />
         <nav aria-label="Academy sessions">
           <a href="#courses"><strong>3 certified courses</strong><span>20 hours each</span></a>
-          <a href="#workshops"><strong>7 workshops</strong><span>Two hours each</span></a>
+          <a href="#workshops"><strong>{workshops.length} workshops</strong><span>Two hours each</span></a>
           <a href="#online"><strong>2 online sessions</strong><span>One hour each</span></a>
         </nav>
       </section>

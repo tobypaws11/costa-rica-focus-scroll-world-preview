@@ -15,15 +15,14 @@ const clamp = (value) => Math.min(1, Math.max(0, value));
 
 // Where each print comes to rest: across and down the table, and how far off square.
 const rests = [
-  { x: 0.12, y: 0, turn: -1.5 },
-  { x: 0.96, y: 0.24, turn: 1.3 },
-  { x: 0, y: 0.47, turn: -1 },
-  { x: 0.88, y: 0.74, turn: 1.6 },
-  { x: 0.3, y: 1, turn: -1.4 },
+  { x: 0.1, y: 0, turn: -1.5 },
+  { x: 0.96, y: 0.32, turn: 1.3 },
+  { x: 0, y: 0.66, turn: -1 },
+  { x: 0.86, y: 1, turn: 1.6 },
 ];
 
 /*
-Five photographs laid on the table one at a time. Each comes up from the edge of
+Four photographs laid on the table one at a time. Each comes up from the edge of
 the table with the scroll, a little above the paper, and its shadow closes under it
 as it touches down. Nothing moves unless the visitor does.
 */

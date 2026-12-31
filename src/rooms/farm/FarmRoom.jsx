@@ -37,7 +37,7 @@ const history = [
   {
     year: "1993",
     title: "Finca La Bella",
-    text: "Beginning in 1993, local San Luiseños, the Monteverde Quaker community and Quaker Earthcare Witness collaborated to establish Finca La Bella. The project provided 24 previously landless families with renewable leases to farm while conserving the forest. William and Damaris Leitón were among its parceleros, accepting the responsibility to keep the land as a home, conserve it and make a sustainable living from it.",
+    text: "Beginning in 1993, local San Luiseños, the Monteverde Quaker community and Quaker Earthcare Witness collaborated to establish Finca La Bella. The project provided 24 previously landless families with renewable leases to farm while conserving the forest. William Leitón and Damaris Salazar were among its parceleros, accepting the responsibility to keep the land as a home, conserve it and make a sustainable living from it.",
     image: { src: "/assets/original/farm-picking.jpg", alt: "A man in a dark hat picking ripe coffee, a full basket at his waist" },
     caption: "Picking ripe coffee at Montanoa today",
   },
